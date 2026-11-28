@@ -3,7 +3,7 @@
 const scope = self.registration.scope;
 const cachePrefix = `dino-offline:${scope}:`;
 // Increment the cache version when releasing changed game files.
-const cacheName = `${cachePrefix}v3`;
+const cacheName = `${cachePrefix}v4`;
 const files = ['index.html', 'dino.css', 'dino.js', './assets/cloud-name.svg', './assets/social-linkedin.svg', './assets/social-instagram.svg', './assets/social-spotify.svg'].map(file => new URL(file, scope).href);
 
 self.addEventListener('install', event => {

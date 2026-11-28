@@ -66,126 +66,71 @@ def cloud_letters(placement=""):
 
 
 def banner(compact):
-    width, height = (480, 560) if compact else (960, 410)
-    floor = height - 52
-    cursor = 28 if compact else 47
-    title_y = 136 if compact else 150
-    cloud_width = 310 if compact else 378
-    cloud_placement = f'x="{width - cloud_width - 30}" y="12" width="{cloud_width}" height="58"'
-    tag_width = 192
-    dino_x, dino_y, scale = (196, 278, 2) if compact else (584, 118, 2)
-    sun_x, sun_y = (365, 320) if compact else (744, 181)
+    width, height = (460, 218) if compact else (960, 238)
+    floor = height - 53
+    runner = width * .17
+    cloud_width = 203 if compact else 298
+    cloud_placement = f'x="{(width-cloud_width)/2}" y="20" width="{cloud_width}" height="48"'
     import json
     source = (ASSETS.parent / "dino.js").read_text()
     rows = json.loads(source.split("const spriteRows = ", 1)[1].split(";", 1)[0])
     colors = json.loads(source.split("const spriteColors = ", 1)[1].split(";", 1)[0])
     pixels = "".join(f'<rect x="{x}" y="{y}" width="1" height="1" fill="{colors[c]}"/>'
                      for y, row in enumerate(rows) for x, c in enumerate(row) if c in colors)
-    output = svg_open(width, height, "Dino Offline · Web AI Design Automation",
-                      "A mint dinosaur in a golden scarf explores a world that changes from morning to night.")
-    output += motion_style('''
-    .sky { animation: sky 48s linear infinite; }
-    .night { opacity: 0; animation: night 48s linear infinite; }
-    .sun { animation: sun 48s linear infinite; }
-    .mascot { animation: bob 3s ease-in-out infinite; }
-    .scarf { transform-origin: 62px 61px; animation: scarf 2.1s ease-in-out infinite; }
-    .eye { transform-origin: 86px 34px; animation: blink 4.3s ease-in-out infinite; }
-    .clouds { animation: clouds 9s ease-in-out infinite; }
-    @keyframes sky {
-      0%, 18%, 100% { stop-color: #edabcf; }
-      25%, 43% { stop-color: #8ad7ff; }
-      50%, 68% { stop-color: #ffa2a2; }
-      75%, 93% { stop-color: #202451; }
-    }
-    @keyframes night { 0%, 68%, 100% { opacity: 0; } 75%, 93% { opacity: 1; } }
-    @keyframes sun { 0%, 68%, 100% { opacity: 1; } 75%, 93% { opacity: 0; } }
-    @keyframes bob { 50% { transform: translateY(-4px); } }
-    @keyframes scarf { 50% { transform: rotate(-10deg); } }
-    @keyframes blink { 95% { transform: scaleY(1); } 97% { transform: scaleY(.12); } }
-    @keyframes clouds { 50% { transform: translateX(-16px); } }
+    output = svg_open(width, height, "Dino Offline", "A scarf-wearing pixel dinosaur jumps over cacti. Vassel Goleyu is written in clouds. Download the offline game.")
+    output += motion_style(f'''
+    .sky {{ animation: daylight 48s linear infinite; }}
+    @keyframes daylight {{
+      0%, 18%, 100% {{ fill: #f3e6d9; }}
+      25%, 43% {{ fill: #d6eef6; }}
+      50%, 68% {{ fill: #f5beab; }}
+      75%, 93% {{ fill: #444568; }}
+    }}
+    .course {{ animation: travel 4s linear infinite; }}
+    @keyframes travel {{ from {{ transform: translateX({runner + width * .75}px); }} to {{ transform: translateX({runner - width * .25}px); }} }}
+    .hop {{ animation: leap 4s ease-in-out infinite; }}
+    @keyframes leap {{ 0%, 61%, 89%, 100% {{ transform: translateY(0); }} 75% {{ transform: translateY(-58px); }} }}
+    .leg {{ animation: stride .28s steps(2) infinite alternate; }}
+    .back {{ animation-direction: alternate-reverse; }}
+    @keyframes stride {{ to {{ transform: translate(1px,-2px); }} }}
+    .drift {{ animation: float 9s ease-in-out infinite alternate; }}
+    @keyframes float {{ to {{ transform: translate(-9px,2px); }} }}
+    .counter {{ animation: count 4s steps(8,end) infinite; }}
+    @keyframes count {{ to {{ transform: translateY(-192px); }} }}
     ''')
     output += f'''
-  <defs>
-    <clipPath id="frame"><rect width="{width}" height="{height}" rx="22"/></clipPath>
-    <linearGradient id="sky" x2="0" y2="1"><stop class="sky" stop-color="#edabcf"/><stop offset="1" stop-color="#ffedc5"/></linearGradient>
-    <linearGradient id="night" x2="0" y2="1"><stop stop-color="#202451"/><stop offset="1" stop-color="#78678f"/></linearGradient>
-    <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#cbff99"/><stop offset="1" stop-color="#61d3a0"/></linearGradient>
-    <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff8c5"/><stop offset="1" stop-color="#ffcc82"/></linearGradient>
-    <pattern id="stones" width="92" height="34" patternUnits="userSpaceOnUse">
-      <path d="M8 10h13m24 15h7m25-12h4" stroke="#79628c" stroke-width="3" stroke-linecap="round"/>
-    </pattern>
-    <path id="cloud" d="M2 23q0-9 13-10 4-12 17-12 16-1 20 12 11-5 17 4 13-1 13 8 0 8-10 8H12Q2 33 2 23Z"/>
-    <path id="star" d="M0-8Q1-1 8 0 1 1 0 8-1 1-8 0-1-1 0-8Z"/>
-    <path id="hill" d="M0 140v-25l45-30q18-17 38-7l30 21 57-67q23-29 50 0l59 67 26-13q18-9 35 0l60 43v11Z"/>
-    <path id="fern" d="M0 0q-22-9-19-34 12 4 19 28-7-22 4-40 12 14-1 39 17-30 30-25-2 22-33 32Z"/>
-  </defs>
-  <g clip-path="url(#frame)">
-    <rect width="{width}" height="{height}" fill="url(#sky)"/>
-    <rect class="night" width="{width}" height="{height}" fill="url(#night)"/>
-    <g class="sun" transform="translate({sun_x} {sun_y})">
-      <circle r="85" fill="#fff6ce" opacity=".18"/>
-      <circle r="71" fill="#fff6ce" opacity=".27"/>
-      <circle r="56" fill="url(#sun)"/>
-    </g>
-    <g class="night" fill="#fff1bc">
-      <path transform="translate({sun_x} {sun_y})" d="M10-43A44 44 0 1 0 40 21 39 39 0 0 1 10-43Z"/>
-      {''.join(f'<use href="#star" x="{(i * 139 + 47) % width}" y="{54 + i * 71 % (floor - 76)}"/>' for i in range(16))}
-    </g>
-    <g class="clouds" fill="#fff4e7" opacity=".7">
-      <use href="#cloud" transform="translate({int(width * .45)} 67) scale(1.4 1.1)"/>
-      <use href="#cloud" transform="translate({int(width * .84)} {int(sun_y * .54)}) scale(1.22)"/>
-      <use href="#cloud" transform="translate({int(width * .19)} {int(sun_y * .75)}) scale(.75)"/>
-    </g>
-    <g fill="#ac87c6">
-      <use href="#hill" transform="translate(-20 {floor - 140}) scale(1.13 1)"/>
-      <use href="#hill" transform="translate(423 {floor - 140}) scale(1.18 1)"/>
-      <use href="#hill" transform="translate(810 {floor - 140})"/>
-    </g>
-    <g fill="#8769ab">
-      <use href="#hill" transform="translate(34 {floor - 97}) scale(.8 .7)"/>
-      <use href="#hill" transform="translate(350 {floor - 90}) scale(.87 .66)"/>
-      <use href="#hill" transform="translate(682 {floor - 98}) scale(.93 .7)"/>
-    </g>
-    <g class="night" fill="#3f3d69" transform="translate(0 {floor - 96})">
-      <use href="#hill" transform="scale(1.13 .71)"/>
-      <use href="#hill" transform="translate(430 0) scale(1.18 .71)"/>
-      <use href="#hill" transform="translate(880 0) scale(1.18 .71)"/>
-    </g>
-    <g transform="translate(0 {floor})">
-      <g fill="#5b7994">
-        <use href="#fern" transform="translate(58 0) scale(.73)"/>
-        <use href="#fern" transform="translate({int(width * .48)} 0) scale(.55)"/>
-        <use href="#fern" transform="translate({width - 39} 0) scale(.95)"/>
+    <defs>
+      <pattern id="gravel" width="97" height="16" patternUnits="userSpaceOnUse"><path d="M1 8h5m20 5h3m15-7h8m30 6h4" stroke="#89748a" stroke-width="2"/></pattern>
+      <path id="cloud" d="M0 17h8v-5h10V7h7V2h14v4h8v6h11v5h7v3H0Z"/>
+      <path id="cactus" d="M0 0v-10h-8v-4h-3v-14h5v12h6v-23h2v-3h5v3h2v17h5v-11h5v14h-3v3H9V0Z"/>
+      <clipPath id="track"><rect width="{width}" height="{height}" rx="14"/></clipPath>
+      <clipPath id="score-window"><rect x="{width-93}" y="11" width="81" height="24"/></clipPath>
+    </defs>
+    <g clip-path="url(#track)">
+      <rect class="sky" width="{width}" height="{height}" fill="#f3e6d9"/>
+      <g class="drift" fill="#fff8ea" stroke="#b6a8b7" stroke-width="1">
+        <use href="#cloud" transform="translate(46 56) scale(.7)"/>
+        <use href="#cloud" transform="translate({width*.76} 75) scale(.85)"/>
+        {cloud_letters(cloud_placement).replace('<defs>', '<g stroke="none"><defs>').replace('</svg>', '</g></svg>')}
       </g>
-      <rect width="{width}" height="52" fill="#3e305a"/>
-      <rect y="8" width="{width}" height="44" fill="url(#stones)"/>
-      <path d="M0 2h{width}" stroke="#a6db91" stroke-width="4"/>
-      <ellipse cx="{dino_x + 126}" cy="3" rx="104" ry="9" fill="#2d2343" opacity=".54"/>
-      <use href="#fern" fill="#73dca2" transform="translate({width - 56} 0) scale(.9)"/>
-    </g>
-    <g transform="translate({dino_x} {floor - 230}) scale(10)" shape-rendering="crispEdges">
-      <g class="mascot">{pixels}<path fill="#342744" d="M9 18h3v4h2v1H9zm5 0h3v3h2v1h-5z"/></g>
-    </g>
-    <g class="clouds">
-      {cloud_letters(cloud_placement)}
-    </g>
-    <g class="night" fill="#fff3ff" font-family="system-ui, sans-serif" font-weight="900" font-size="{88 if compact else 108}" letter-spacing="-7">
-      <text x="{cursor}" y="{title_y}">Dino</text>
-      <text x="{cursor}" y="{title_y + (76 if compact else 94)}">Offline.</text>
-    </g>
-    <g class="sun" fill="#251a36" font-family="system-ui, sans-serif" font-weight="900" font-size="{88 if compact else 108}" letter-spacing="-7">
-      <text x="{cursor}" y="{title_y}">Dino</text>
-      <text x="{cursor}" y="{title_y + (76 if compact else 94)}" fill="#563679">Offline<tspan fill="#a92961">.</tspan></text>
-    </g>
-    <g transform="translate({cursor} {title_y + (101 if compact else 121)})" font-family="system-ui, sans-serif" font-size="16" font-weight="800">
-      <rect y="4" width="{tag_width}" height="38" rx="9" fill="#352547"/>
-      <rect width="{tag_width}" height="38" rx="9" fill="#c9ff9a" stroke="#352547"/>
-      <path d="M19 10h5v9h4l-6.5 7L15 19h4Z" fill="#352547"/>
-      <text x="36" y="24" fill="#352547">Download game</text>
-    </g>
-    <text x="{cursor}" y="{height - 19}" fill="#fff4e7" font-family="monospace" font-weight="700" font-size="{16 if compact else 17}" letter-spacing="1.6">WEB AI DESIGN AUTOMATION</text>
-  </g>
-</svg>'''
+      <g clip-path="url(#score-window)" font-family="monospace" fill="#392e49" font-weight="bold" font-size="20">
+        <g class="counter">{''.join(f'<text x="{width-83}" y="{30+i*24}">{47+i:05d}</text>' for i in range(8))}</g>
+      </g>
+      <path d="M0 {floor}h{width}" stroke="#675369" stroke-width="2"/>
+      <rect y="{floor+2}" width="{width}" height="14" fill="url(#gravel)"/>
+      <g transform="translate(0 {floor})" fill="#479873" stroke="#315f56" stroke-width="1.5">
+        <g class="course"><use href="#cactus"/><use href="#cactus" transform="translate({width} 0)"/></g>
+      </g>
+      <g transform="translate({runner-26} {floor-52})"><g class="hop"><g transform="scale(2.25)" shape-rendering="crispEdges">{pixels}
+        <path class="leg back" fill="#342744" d="M14 18h3v3h2v2h-5z"/>
+        <path class="leg" fill="#342744" d="M9 18h3v4h2v1H9z"/>
+      </g></g></g>
+      <rect y="{height-34}" width="{width}" height="34" fill="#30283e"/>
+      <g font-family="monospace" font-weight="bold" font-size="{13 if compact else 14}">
+        <text x="16" y="{height-12}" fill="#fff4e7">WEB AI DESIGN AUTOMATION</text>
+        <text x="{width-16}" y="{height-12}" text-anchor="end" fill="#c9ff9a">Download game ↓</text>
+      </g>
+    </g></svg>'''
     write_svg("dino-offline-mobile.svg" if compact else "dino-offline.svg", output)
 
 

@@ -63,7 +63,7 @@ function resize() {
   unit = Math.min(1.2, Math.max(.76, bounds.width / 900));
   width = bounds.width / unit;
   height = bounds.height / unit;
-  floor = height - 68;
+  floor = height - 23;
 }
 
 function shape(path, color, outline, weight = 2.5) {
@@ -162,26 +162,12 @@ function drawDino(x, y, size, age, running, airborne, looking = false) {
 }
 
 const cloud = new Path2D('M0 22h8V14h12V6h9V0h15v5h10v9h12v5h11v6h6v7H0Z');
-const farHill = new Path2D('M0 153V112l43-45q17-18 36 2l35 31 44-67q23-36 49 0l70 83 28-16q19-13 36 0l59 37v16Z');
-const nearHill = new Path2D('M0 111V94l33-22q40-26 75-8l30 19 62-55q18-16 41 2l45 44 38-11q18-7 41 5l35 26v17Z');
-const frond = new Path2D('M0 0q-22-9-19-34 12 4 19 28-7-22 4-40 12 14-1 39 17-30 30-25-2 22-33 32Z');
-const leafVeins = new Path2D('M0 0q-8-20-16-28M0 0q6-20 5-35M0 0q13-17 25-25');
 const rock = new Path2D('M2 0q-5-3-3-12l5-17q2-4 8-6l23-1q5 0 7 6l8 22q2 8-5 8Z');
 const rockFace = new Path2D('M3-27 14-34h20l6 7-6 12-21-2Z');
 const rockShine = new Path2D('M8-24l6 3 15 1m5 9 5 4');
 const bird = new Path2D('M0 5q4-7 9 0 4-7 9 0');
 const star = new Path2D('M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10Z');
 const moon = new Path2D('M10-43A44 44 0 1 0 40 21 39 39 0 0 1 10-43Z');
-
-function plant(x, y, scale, color, sway) {
-  pen.save();
-  pen.translate(x, y);
-  pen.scale(scale, scale);
-  pen.rotate(sway);
-  shape(frond, color);
-  line(leafVeins, '#34396165', 1.3);
-  pen.restore();
-}
 
 function paintObstacle(x, y, type, demo) {
   pen.save();
@@ -237,19 +223,8 @@ function cycle(time) {
   return { colors, night, dusk: index === 2 ? 1 - eased : next === 2 ? eased : 0 };
 }
 
-function hills(path, y, tile, offset, color) {
-  const shift = offset % tile;
-  for (let x = -shift - tile; x < width; x += tile) {
-    pen.save();
-    pen.translate(x, y);
-    pen.scale(tile / 400, 1);
-    shape(path, color);
-    pen.restore();
-  }
-}
-
 function drawWorld(time, age) {
-  const { colors: [sky, horizon, mist, far, near, turf, soil, stone], night, dusk } = cycle(time);
+  const { colors: [sky, horizon, mist, , near, , , stone], night, dusk } = cycle(time);
   const mobile = stage.clientWidth <= 660;
   pen.setTransform(ratio * unit, 0, 0, ratio * unit, 0, 0);
   pen.fillStyle = gradient(0, floor, sky, horizon);
@@ -258,13 +233,19 @@ function drawWorld(time, age) {
   const orbX = width * (mobile ? .74 : .73);
   const orbY = floor * (mobile ? .56 : .45) - 52 * Math.max(0, Math.sin(time / 48 * Math.PI * 2)) + 22 * dusk;
   pen.globalAlpha = 1 - night;
+  pen.save();
+  pen.translate(orbX, orbY);
+  pen.scale(.47, .47);
+  pen.translate(-orbX, -orbY);
   for (let ring = 3; ring >= 1; ring--) {
     oval(orbX, orbY, 47 + ring * 13, 47 + ring * 13, '#fff3b624');
   }
   oval(orbX, orbY, 49, 49, gradient(orbY - 49, orbY + 49, '#fff5be', '#ffca87'));
+  pen.restore();
   pen.globalAlpha = night;
   pen.save();
   pen.translate(orbX, orbY);
+  pen.scale(.47, .47);
   shape(moon, '#fff1bc');
   pen.restore();
   for (let i = 0; i < 42; i++) {
@@ -300,34 +281,15 @@ function drawWorld(time, age) {
   }
   pen.globalAlpha = 1;
 
-  hills(farHill, floor - 153, mobile ? 408 : 485, distance * .10 + 21, far);
-  hills(nearHill, floor - 111, mobile ? 290 : 355, distance * .22 + 45, near);
-
-  const backShift = distance * .48 % 143;
-  for (let i = -1; i <= width / 143 + 1; i++) {
-    const x = i * 143 - backShift;
-    plant(x + 27, floor + 1, .94, '#52688f', Math.sin(age * 2 + i) * .065);
-    plant(x + 46, floor + 1, .63, '#638f9b', Math.sin(age * 2 + i) * .06);
-    oval(x + 71, floor - 3, 13, 4, far);
-  }
-
-  pen.fillStyle = gradient(floor, height, soil, '#30243f');
+  pen.fillStyle = horizon;
   pen.fillRect(0, floor, width, height - floor);
-  pen.fillStyle = turf;
-  pen.fillRect(0, floor, width, 5);
-  pen.fillStyle = '#ffffff42';
-  pen.fillRect(0, floor, width, 1.2);
-  const shift = distance % 117;
-  for (let i = -1; i <= width / 117 + 1; i++) {
-    const x = i * 117 - shift;
-    pen.fillStyle = turf;
-    pen.fillRect(x + 9, floor + 4, 8, 3);
-    pen.fillRect(x + 38, floor + 4, 19, 2);
-    pen.fillRect(x + 85, floor + 4, 5, 3);
-    oval(x + 14, floor + 26, 9, 2.5, stone);
-    oval(x + 46, floor + 48, 3.5, 2, stone);
-    oval(x + 89, floor + 31, 5.5, 2.5, stone);
-    if (i % 2 === 0) plant(x + 99, floor + 5, .29, '#91c5a2', .2);
+  pen.fillStyle = stone;
+  pen.fillRect(0, floor, width, 2);
+  const shift = distance % 101;
+  for (let x = -shift; x < width; x += 101) {
+    pen.fillRect(x + 7, floor + 7, 5, 2);
+    pen.fillRect(x + 32, floor + 15, 3, 2);
+    pen.fillRect(x + 67, floor + 10, 8, 2);
   }
   for (let i = 0; i < 12; i++) {
     pen.globalAlpha = (night * .8 + dusk * .4) * (.57 + Math.sin(age * 3 + i) * .4);
@@ -338,22 +300,20 @@ function drawWorld(time, age) {
 }
 
 function playerX() { return width < 580 ? 71 : 118; }
-function demoSize() { return stage.clientWidth <= 660 ? 1.03 : width < 750 ? 1.42 : 1.78; }
 
 function render() {
   const preview = state === 'ready';
   const age = preview ? (motion.matches ? 0 : idle) : elapsed;
   drawWorld(preview ? age : runSkyStart + elapsed, age);
   if (preview) {
-    const desktop = stage.clientWidth > 660;
     const t = age;
     const looking = (t >= 3 && t < 4.1) || (t >= 5 && t < 6.3);
-    const anchor = width * (desktop ? .73 : .65);
+    const anchor = playerX();
     const x = anchor - Math.max(0, 1 - t / 1.35) * 62;
     const hop = t >= 1.45 && t <= 2.35 ? Math.sin((t - 1.45) / .9 * Math.PI) * 60 : 0;
-    const size = demoSize();
+    const size = .65;
     const propX = anchor + (1.9 - t) * 150;
-    if (propX > -55) paintObstacle(propX, floor, 'rock');
+    if (propX > -55) paintObstacle(propX, floor, 'small-cactus');
     oval(x, floor + 3, size * 48, 6, '#29233953');
     drawDino(x, floor - hop, size, age, !looking, hop > 0, looking);
     if (t >= 5.1 && t < 6.5) {
@@ -371,14 +331,14 @@ function render() {
     oval(particle.x, particle.y, particle.radius, particle.radius * .8, '#fff1c3');
   }
   pen.globalAlpha = 1;
-  const x = playerX() + (width * (stage.clientWidth <= 660 ? .65 : .73) - playerX()) * Math.max(0, 1 - elapsed / .45) ** 2;
+  const x = playerX();
   oval(x + 4, floor + 2, Math.max(12, 36 - lift * .15), 4, '#2c24435e');
   drawDino(x, floor - lift, .65, age, state === 'running', lift > 0);
 }
 
 function setScore() {
-  scoreLabel.textContent = String(points).padStart(4, '0');
-  bestLabel.textContent = String(Math.max(best, points)).padStart(4, '0');
+  scoreLabel.textContent = String(points).padStart(5, '0');
+  bestLabel.textContent = String(Math.max(best, points)).padStart(5, '0');
 }
 
 function setState(next) {
