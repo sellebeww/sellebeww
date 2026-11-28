@@ -168,3 +168,16 @@ h1 { font-size: clamp(1.8rem, 4vw, 3.2rem); line-height: 1; letter-spacing: -.05
   .intro { inset: auto 10px 15% 37%; }
   .intro p { font-size: .875rem; }
 }
+@keyframes name-crossing {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100cqw - 100%)); }
+}
+.stage { container-type: inline-size; }
+.cloud-name {
+  left: 100%;
+  right: auto;
+  animation: name-crossing 75s -30s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud-name { left: 30%; animation: none; }
+}

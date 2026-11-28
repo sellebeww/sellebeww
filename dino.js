@@ -41,7 +41,7 @@ let lift = 0, velocity = 0, jumpBuffer = 0, spawnIn = 0;
 let obstacles = [];
 let dust = [];
 let previousFrame = 0;
-let runSkyStart = 0;
+let skyAge = 0, recovery = 0;
 
 function readBest() {
   try { return Number(localStorage.getItem('dino-offline-best')) || 0; }
@@ -99,25 +99,25 @@ function gradient(y, end, color, bottom) {
 }
 
 const spriteRows = [
-  "             vv v",
-  "            voovoo",
-  "           oggggggoo",
-  "          ogggggggggo",
-  "          oggghoogggo",
-  "          ogggwooggggooo",
-  "          oggggggbggggggo",
-  "          ogggggggggggggo",
-  "           ogggggooooooo",
-  "          oyyyyggggggo",
-  "         oyoyyyyooooo",
-  "       vogggoooo",
-  " o    vogggggghho",
-  " ogo oogggggggghhooo",
-  " oggogggggggggghgggo",
-  "  ogggggggggggghooo",
-  "   oogggggggggho",
-  "     ooggggggho",
-  "       ooggggo",
+  "             oooooooo",
+  "            oggggggggo",
+  "            ogwgggggggo",
+  "            oggggggggggo",
+  "            oggggggggggo",
+  "            ogggghhhhooo",
+  "            oggggo",
+  "           ogyggggggo",
+  "           oyyyyoooo",
+  "          ogoyyyo",
+  "        oogggggo",
+  " o     ogggggggho",
+  " og   ogggggggghoooo",
+  " oggoogggggggggho  o",
+  "  oggggggggggggho",
+  "   oggggggggggho",
+  "    oogggggggho",
+  "      oogggggo",
+  "        oggggo",
   "         oooo"
 ];
 const spriteColors = {
@@ -130,19 +130,34 @@ const spriteColors = {
   "y": "#ffc55d"
 };
 
+// Rasterize each eye pose once. Feet and sweat are drawn over the cached pixels.
+const portraits = [false, true].map(closed => {
+  const image = document.createElement('canvas');
+  image.width = Math.max(...spriteRows.map(row => row.length));
+  image.height = spriteRows.length;
+  const brush = image.getContext('2d');
+  spriteRows.forEach((row, y) => [...row].forEach((tone, x) => {
+    if (tone === ' ') return;
+    brush.fillStyle = spriteColors[closed && tone === 'w' ? 'o' : tone];
+    brush.fillRect(x, y, 1, 1);
+  }));
+  return image;
+});
+
 function drawDino(x, y, size, age, running, airborne, looking = false) {
   const step = running && !airborne ? Math.sin(age * 18) : 0;
   pen.save();
   pen.translate(x, y - Math.abs(step) * size * 2);
   pen.scale(size * 4.8 * (looking ? -1 : 1), size * 4.8);
   pen.translate(-12, -23);
-  for (const [index, row] of spriteRows.entries()) {
-    for (let col = 0; col < row.length; col++) {
-      if (row[col] === ' ') continue;
-      pen.fillStyle = row[col] === 'w' && age % 3.8 > 3.62 ? spriteColors.o : spriteColors[row[col]];
-      pen.fillRect(col, index, 1, 1);
-    }
+  const tired = state === 'over';
+  if (tired) {
+    pen.translate(11, 22);
+    pen.rotate(.11 + .045 * Math.sin(recovery * 12));
+    pen.translate(-11, -22);
   }
+  pen.imageSmoothingEnabled = false;
+  pen.drawImage(portraits[Number(tired || age % 3.8 > 3.64)], 0, 0);
   for (const [i, hip] of [9, 13].entries()) {
     const stride = Math.round((i ? -step : step) * 2);
     const knee = airborne ? i * 2 : Math.max(0, stride);
@@ -152,8 +167,8 @@ function drawDino(x, y, size, age, running, airborne, looking = false) {
     pen.fillStyle = spriteColors.g;
     pen.fillRect(hip + 1, 19, 1, 2);
   }
-  if (points >= 1000) {
-    const drop = (age * 6) % 4;
+  if (points >= 1000 || tired) {
+    const drop = (age * 9) % 7;
     pen.fillStyle = '#4aafff';
     pen.fillRect(9, 1 + drop, 1, 2);
     pen.fillRect(8, 3 + drop, 3, 2);
@@ -200,7 +215,7 @@ function paintObstacle(x, y, type, demo) {
 function cycle(time) {
   const step = time / phaseSeconds;
   const index = Math.floor(step) % 4;
-  const mix = Math.max(0, (step % 1 - .72) / .28);
+  const mix = step % 1;
   const eased = mix * mix * (3 - 2 * mix);
   const next = (index + 1) % 4;
   const colors = palettes[index].map((channels, i) => {
@@ -230,7 +245,7 @@ function drawWorld(time, age) {
   pen.fillStyle = gradient(0, floor, sky, horizon);
   pen.fillRect(0, 0, width, height);
 
-  const orbX = width * (mobile ? .74 : .73);
+  const orbX = width * (.52 - .38 * Math.cos(time * Math.PI / 24));
   const orbY = floor * (mobile ? .56 : .45) - 52 * Math.max(0, Math.sin(time / 48 * Math.PI * 2)) + 22 * dusk;
   pen.globalAlpha = 1 - night;
   pen.save();
@@ -262,7 +277,7 @@ function drawWorld(time, age) {
   }
 
   for (let i = 0; i < 6; i++) {
-    const drift = distance * .028 + age * 3;
+    const drift = time * (4 + (i % 3) * 6 + i * .37);
     const x = ((width * (i * .197 + .04) - drift) % (width + 170) + width + 340) % (width + 170) - 95;
     pen.save();
     pen.globalAlpha = (i % 2 ? .78 : .52) - night * .28;
@@ -273,9 +288,11 @@ function drawWorld(time, age) {
   }
   pen.globalAlpha = (1 - night) * .62;
   for (let i = 0; i < 4; i++) {
-    const x = width * .77 + i * 23 - Math.sin(age * .55) * 21;
+    const flight = (time + 3) % 23;
+    const x = width + 12 + i * 23 - flight * (width + 130) / 8;
     pen.save();
-    pen.translate(x, orbY - 42 + i % 2 * 12);
+    pen.translate(x, 72 + i % 2 * 12 + 4 * Math.sin(time + i));
+    pen.scale(.83, .52 + .43 * Math.sin(time * 7 + i));
     line(bird, near, 1.6);
     pen.restore();
   }
@@ -303,8 +320,8 @@ function playerX() { return width < 580 ? 71 : 118; }
 
 function render() {
   const preview = state === 'ready';
-  const age = preview ? (motion.matches ? 0 : idle) : elapsed;
-  drawWorld(preview ? age : runSkyStart + elapsed, age);
+  const age = preview ? (motion.matches ? 0 : idle) : elapsed + recovery;
+  drawWorld(skyAge, skyAge);
   if (preview) {
     const t = age;
     const looking = (t >= 3 && t < 4.1) || (t >= 5 && t < 6.3);
@@ -321,7 +338,7 @@ function render() {
       pen.fillStyle = '#59365f';
       pen.fillText('?', x + 21, floor - size * 116 - Math.sin(t * 6) * 4);
     }
-    if (motion.matches || t >= 6.5) play.hidden = false;
+    if (motion.matches || t >= 6.5) start();
     return;
   }
 
@@ -345,8 +362,9 @@ function setState(next) {
   state = next;
   intro.hidden = next === 'running';
   pause.hidden = next !== 'running';
+  play.hidden = next !== 'paused';
   if (next === 'running') return;
-  const result = next === 'over' ? `Run finished · Score ${points}` : 'Run paused';
+  const result = next === 'over' ? `Catching my breath… Score ${points}` : 'Run paused';
   message.textContent = result;
   document.querySelector('#play-text').textContent = next === 'over' ? 'Run again' : 'Resume';
   announcement.textContent = result;
@@ -364,7 +382,7 @@ function puff(count) {
 }
 
 function start() {
-  if (state === 'ready') runSkyStart = motion.matches ? 0 : idle;
+  recovery = 0;
   lift = velocity = elapsed = points = distance = jumpBuffer = 0;
   obstacles = [];
   dust = [];
@@ -383,7 +401,7 @@ function jump() {
 }
 
 function action(withJump) {
-  if (state === 'ready' && withJump) return;
+  if (state === 'over') return;
   if (state === 'paused') {
     setState('running');
     announcement.textContent = 'Run resumed';
@@ -406,7 +424,9 @@ function pauseRun(focus) {
 function update(dt) {
   elapsed += dt;
   const speed = Math.min(470, 252 + points * .16);
+  const lastFootfall = Math.floor(distance / 54);
   distance += speed * dt;
+  if (!lift && Math.floor(distance / 54) !== lastFootfall) puff(1);
   const earn = Math.floor(distance / 26);
   if (earn !== points) {
     points = earn;
@@ -432,14 +452,15 @@ function update(dt) {
     obstacle.x -= speed * dt;
     const obstacleHeight = obstacle.type === 'rock' ? 30 : 38;
     const obstacleWidth = obstacle.type === 'rock' ? 43 : 38;
+    if (!obstacle.passed && obstacle.x + obstacleWidth < x - 12) {
+      obstacle.passed = true;
+      puff(3);
+    }
     if (x + 27 > obstacle.x + 5 && x - 12 < obstacle.x + obstacleWidth && lift + 6 < obstacleHeight) {
       puff(12);
       stage.animate([{ transform: 'translateX(-3px)' }, { transform: 'translateX(3px)' }, { transform: 'none' }], { duration: motion.matches ? 0 : 180 });
       saveBest();
       setState('over');
-      if (document.activeElement === pause || document.activeElement === document.body) {
-        play.focus({ preventScroll: true });
-      }
       break;
     }
   }
@@ -455,6 +476,11 @@ function update(dt) {
 function frame(now) {
   const dt = previousFrame ? Math.min((now - previousFrame) / 1000, .035) : 0;
   previousFrame = now;
+  if (state !== 'paused' && !document.hidden) skyAge += dt;
+  if (state === 'over' && !document.hidden) {
+    recovery += dt;
+    if (recovery >= 1.65) start();
+  }
   if (state === 'ready') idle += dt;
   if (state === 'running') {
     const steps = Math.max(1, Math.ceil(dt / .009));

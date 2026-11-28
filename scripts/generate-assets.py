@@ -70,7 +70,7 @@ def banner(compact):
     floor = height - 53
     runner = width * .17
     cloud_width = 203 if compact else 298
-    cloud_placement = f'x="{(width-cloud_width)/2}" y="20" width="{cloud_width}" height="48"'
+    cloud_placement = f'x="0" y="20" width="{cloud_width}" height="48"'
     import json
     source = (ASSETS.parent / "dino.js").read_text()
     rows = json.loads(source.split("const spriteRows = ", 1)[1].split(";", 1)[0])
@@ -79,27 +79,45 @@ def banner(compact):
                      for y, row in enumerate(rows) for x, c in enumerate(row) if c in colors)
     output = svg_open(width, height, "Dino Offline", "A scarf-wearing pixel dinosaur jumps over cacti. Vassel Goleyu is written in clouds. Download the offline game.")
     output += motion_style(f'''
-    .sky {{ animation: daylight 48s linear infinite; }}
-    @keyframes daylight {{
-      0%, 18%, 100% {{ fill: #f3e6d9; }}
-      25%, 43% {{ fill: #d6eef6; }}
-      50%, 68% {{ fill: #f5beab; }}
-      75%, 93% {{ fill: #444568; }}
-    }}
-    .course {{ animation: travel 4s linear infinite; }}
-    @keyframes travel {{ from {{ transform: translateX({runner + width * .75}px); }} to {{ transform: translateX({runner - width * .25}px); }} }}
-    .hop {{ animation: leap 4s ease-in-out infinite; }}
-    @keyframes leap {{ 0%, 61%, 89%, 100% {{ transform: translateY(0); }} 75% {{ transform: translateY(-58px); }} }}
-    .leg {{ animation: stride .28s steps(2) infinite alternate; }}
-    .back {{ animation-direction: alternate-reverse; }}
-    @keyframes stride {{ to {{ transform: translate(1px,-2px); }} }}
-    .drift {{ animation: float 9s ease-in-out infinite alternate; }}
-    @keyframes float {{ to {{ transform: translate(-9px,2px); }} }}
-    .counter {{ animation: count 4s steps(8,end) infinite; }}
-    @keyframes count {{ to {{ transform: translateY(-192px); }} }}
+    .top {{ animation: zenith 48s ease-in-out infinite; }}
+    .base {{ animation: horizon 48s ease-in-out infinite; }}
+    @keyframes zenith {{ 0%,100% {{stop-color:#efbcc9}} 25% {{stop-color:#83cfee}} 50% {{stop-color:#ef9f86}} 75% {{stop-color:#242544}} }}
+    @keyframes horizon {{ 0%,100% {{stop-color:#fff1cc}} 25% {{stop-color:#edffed}} 50% {{stop-color:#ffdf91}} 75% {{stop-color:#57557d}} }}
+    .sun {{ animation: solar 48s linear infinite; }}
+    @keyframes solar {{ 0%,100% {{transform:translate(0,26px);opacity:.9}} 25% {{transform:translate({width*.31}px,-12px);opacity:1}} 54% {{transform:translate({width*.65}px,28px);opacity:.9}} 69%,87% {{opacity:0}} 88% {{transform:translate(0,36px);opacity:0}} }}
+    .night {{opacity:0;animation: moonrise 48s ease infinite}}
+    @keyframes moonrise {{ 0%,52%,100% {{opacity:0}} 75% {{opacity:1}} }}
+    .twinkle {{animation: shimmer 3s ease-in-out infinite alternate}}
+    @keyframes shimmer {{to {{opacity:.28}}}}
+    .course {{ animation: travel 9s linear infinite; }}
+    @keyframes travel {{ 0% {{ transform:translateX({runner+width*.6}px) }} 76%,100% {{ transform:translateX({runner-width*.52+24}px) }} }}
+    .hop {{animation: leap 9s ease-in-out infinite;transform-origin:26px 52px}}
+    @keyframes leap {{ 0%,29%,54%,73% {{transform:translateY(0)}} 41% {{transform:translateY(-67px)}} 76% {{transform:translate(-5px,2px) rotate(9deg)}} 81%,90%,98% {{transform:scale(1.04,.9) rotate(5deg)}} 85%,94% {{transform:scale(.98,.96) rotate(4deg)}} }}
+    .leg {{animation:stride .26s steps(2) infinite alternate}} .back {{animation-direction:alternate-reverse}}
+    @keyframes stride {{to {{transform:translate(1px,-2px)}}}}
+    .running-feet {{animation: feet 9s steps(1) infinite}}
+    @keyframes feet {{0% {{opacity:1}} 75% {{opacity:0}}}}
+    .exhausted {{opacity:0;animation: rest 9s steps(1) infinite}}
+    @keyframes rest {{75%,99.99% {{opacity:1}}}}
+    .sweat {{animation: drip .65s ease-in infinite}}
+    @keyframes drip {{from {{transform:translateY(-1px);opacity:.85}} to {{transform:translate(-1px,4px);opacity:.15}}}}
+    .drift,.wisps,.signature,.flock {{animation: crossing 36s -9s linear infinite}}
+    .wisps {{animation-duration:59s;animation-delay:-32s}}
+    .signature {{animation-duration:86s;animation-delay:-39s}}
+    .flock {{animation-duration:16s;animation-delay:-6s}}
+    @keyframes crossing {{from {{transform:translateX({width}px)}} to {{transform:translateX(-{width*.75}px)}}}}
+    .wing {{animation: flutter .54s ease infinite alternate}}
+    @keyframes flutter {{to {{transform:scaleY(.24)}}}}
+    .counter {{animation: count 9s linear infinite}}
+    @keyframes count {{0% {{transform:translateY(0);animation-timing-function:steps(45,end)}} 76%,100% {{transform:translateY(-1080px)}}}}
+    .ground {{animation: scroll 9s linear infinite}}
+    @keyframes scroll {{0% {{transform:translateX(0)}} 76%,100% {{transform:translateX(-776px)}}}}
+    .trail {{animation: dust .53s ease-out infinite}}
+    @keyframes dust {{from {{transform:translate(0,0);opacity:.75}} to {{transform:translate(-29px,-6px);opacity:0}}}}
     ''')
     output += f'''
     <defs>
+      <linearGradient id="skywash" x2="0" y2="1"><stop class="top" stop-color="#efbcc9"/><stop class="base" offset="1" stop-color="#fff1cc"/></linearGradient>
       <pattern id="gravel" width="97" height="16" patternUnits="userSpaceOnUse"><path d="M1 8h5m20 5h3m15-7h8m30 6h4" stroke="#89748a" stroke-width="2"/></pattern>
       <path id="cloud" d="M0 17h8v-5h10V7h7V2h14v4h8v6h11v5h7v3H0Z"/>
       <path id="cactus" d="M0 0v-10h-8v-4h-3v-14h5v12h6v-23h2v-3h5v3h2v17h5v-11h5v14h-3v3H9V0Z"/>
@@ -107,23 +125,31 @@ def banner(compact):
       <clipPath id="score-window"><rect x="{width-93}" y="11" width="81" height="24"/></clipPath>
     </defs>
     <g clip-path="url(#track)">
-      <rect class="sky" width="{width}" height="{height}" fill="#f3e6d9"/>
-      <g class="drift" fill="#fff8ea" stroke="#b6a8b7" stroke-width="1">
-        <use href="#cloud" transform="translate(46 56) scale(.7)"/>
-        <use href="#cloud" transform="translate({width*.76} 75) scale(.85)"/>
+      <rect width="{width}" height="{height}" fill="url(#skywash)"/>
+      <g class="sun"><circle cx="{width*.11}" cy="65" r="21" fill="#fff2b5" opacity=".32"/><circle cx="{width*.11}" cy="65" r="15" fill="#fff2b5"/></g>
+      <g class="night" fill="#fff1b9">
+        <path transform="translate({width*.70} 55)" d="M0-12A13 13 0 1 0 13 6 12 12 0 0 1 0-12Z"/>
+        {''.join(f'<circle class="twinkle" style="animation-delay:-{i%5*.57}s" cx="{(i*173+21)%width}" cy="{20+i*41%90}" r="{1+i%3*.35}"/>' for i in range(24))}
+      </g>
+      <g class="wisps" fill="#fff1db" opacity=".45"><use href="#cloud" transform="translate(0 36) scale(.54)"/><use href="#cloud" transform="translate({width*.35} 55) scale(.42)"/></g>
+      <g class="drift" fill="#fff8ea" opacity=".8"><use href="#cloud" transform="translate(0 70) scale(.78)"/><use href="#cloud" transform="translate({width*.56} 81) scale(.97)"/></g>
+      <g class="flock"><g transform="translate(0 74)" fill="none" stroke="#786883" stroke-width="2"><path class="wing" d="M0 0q4-6 8 0 4-6 8 0m9 4q4-5 8 0 4-5 8 0"/></g></g>
+      <g class="signature">
         {cloud_letters(cloud_placement).replace('<defs>', '<g stroke="none"><defs>').replace('</svg>', '</g></svg>')}
       </g>
       <g clip-path="url(#score-window)" font-family="monospace" fill="#392e49" font-weight="bold" font-size="20">
-        <g class="counter">{''.join(f'<text x="{width-83}" y="{30+i*24}">{47+i:05d}</text>' for i in range(8))}</g>
+        <g class="counter">{''.join(f'<text x="{width-83}" y="{30+i*24}">{i:05d}</text>' for i in range(46))}</g>
       </g>
       <path d="M0 {floor}h{width}" stroke="#675369" stroke-width="2"/>
-      <rect y="{floor+2}" width="{width}" height="14" fill="url(#gravel)"/>
+      <rect class="ground" y="{floor+2}" width="{width+776}" height="14" fill="url(#gravel)"/>
       <g transform="translate(0 {floor})" fill="#479873" stroke="#315f56" stroke-width="1.5">
-        <g class="course"><use href="#cactus"/><use href="#cactus" transform="translate({width} 0)"/></g>
+        <g class="course"><use href="#cactus"/><use href="#cactus" transform="translate({width*.52} 0)"/></g>
       </g>
+      <g transform="translate({runner-18} {floor-3})" fill="#bc9a86"><g class="running-feet"><path class="trail" d="M0 0h4v2H0zm-7-2h2v2h-2z"/></g></g>
       <g transform="translate({runner-26} {floor-52})"><g class="hop"><g transform="scale(2.25)" shape-rendering="crispEdges">{pixels}
-        <path class="leg back" fill="#342744" d="M14 18h3v3h2v2h-5z"/>
-        <path class="leg" fill="#342744" d="M9 18h3v4h2v1H9z"/>
+        <g class="running-feet"><path class="leg back" fill="#342744" d="M14 18h3v3h2v2h-5z"/>
+        <path class="leg" fill="#342744" d="M9 18h3v4h2v1H9z"/></g>
+        <g class="exhausted"><path fill="#342744" d="M9 18h3v4h3v1H9zm5 0h3v4h3v1h-6zM14 2h1v1h-1z"/><path class="sweat" fill="#59b8f0" d="M10 0h1v2h1v2H9V2h1z"/></g>
       </g></g></g>
       <rect y="{height-34}" width="{width}" height="34" fill="#30283e"/>
       <g font-family="monospace" font-weight="bold" font-size="{13 if compact else 14}">

@@ -28,7 +28,7 @@
 
 ### Play Dino Offline
 
-[Download Dino Offline (ZIP)](https://github.com/sellebeww/sellebeww/raw/refs/heads/main/assets/dino-offline.zip), extract it, and open **`index.html`** in your browser to play offline. Watch the pixel dino’s opening scene, then select **Play**. Press **Space** or **↑**, click, or tap to jump over rocks and cacti. Press **Esc** or **P** to pause. The world cycles from morning through daytime, afternoon, and night.
+[Download Dino Offline (ZIP)](https://github.com/sellebeww/sellebeww/raw/refs/heads/main/assets/dino-offline.zip), extract it, and open **`index.html`** in your browser to play offline. The run starts automatically after the opening. Jump at any time to start immediately. After a collision, Dino catches its breath and the next run starts at zero. Press **Space** or **↑**, click, or tap to jump over rocks and cacti. Press **Esc** or **P** to pause. The world cycles from morning through daytime, afternoon, and night.
 
 ### 🧑‍💻 A little about me
 
