@@ -28,7 +28,7 @@
 
 ### Play Dino Offline
 
-Download this repository and open **`index.html`** in your browser to play offline. Press **Space** or **↑** to jump, or tap the game on mobile. Press **Esc** or **P** to pause. The world cycles from morning through daytime, afternoon, and night.
+Download this repository and open **`index.html`** in your browser to play offline. Watch the pixel dino’s opening scene, then select **Play**. Press **Space** or **↑**, click, or tap to jump over rocks and cacti. Press **Esc** or **P** to pause. The world cycles from morning through daytime, afternoon, and night.
 
 If you serve the repository root on GitHub Pages or another HTTPS host, the browser saves the game for offline play after the first visit.
 

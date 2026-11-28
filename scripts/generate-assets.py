@@ -35,6 +35,12 @@ def banner(compact):
     tag_width = 164
     dino_x, dino_y, scale = (196, 278, 2) if compact else (584, 118, 2)
     sun_x, sun_y = (365, 320) if compact else (744, 181)
+    import json
+    source = (ASSETS.parent / "dino.js").read_text()
+    rows = json.loads(source.split("const spriteRows = ", 1)[1].split(";", 1)[0])
+    colors = json.loads(source.split("const spriteColors = ", 1)[1].split(";", 1)[0])
+    pixels = "".join(f'<rect x="{x}" y="{y}" width="1" height="1" fill="{colors[c]}"/>'
+                     for y, row in enumerate(rows) for x, c in enumerate(row) if c in colors)
     output = svg_open(width, height, "Dino Offline · Web AI Design Automation",
                       "A mint dinosaur in a golden scarf explores a world that changes from morning to night.")
     output += motion_style('''
@@ -117,27 +123,12 @@ def banner(compact):
       <ellipse cx="{dino_x + 126}" cy="3" rx="104" ry="9" fill="#2d2343" opacity=".54"/>
       <use href="#fern" fill="#73dca2" transform="translate({width - 56} 0) scale(.9)"/>
     </g>
-    <g transform="translate({dino_x} {dino_y}) scale({scale})">
-      <g class="mascot" stroke="#352547" stroke-width="2.5" stroke-linejoin="round">
-        <path fill="#48b88e" d="M65 94q8-5 15 0l1 12q13-2 13 6 0 5-6 5H67q-5 0-5-5Z"/>
-        <path fill="#a47ae3" d="M20 74 12 61q-1-4 4-4l14 3-2-15q0-5 5-4l13 5 2-15q1-5 6-3l14 7-4 38Z"/>
-        <path fill="url(#skin)" d="M89 43q0-18-12-17-17-2-23 20l-6 18Q38 78 21 78 11 78 5 70 1 66 1 74q3 17 23 20 10 2 18-1 8 13 27 13 20 0 29-12 9-15-1-31Z"/>
-        <path fill="#e5f5a8" stroke="none" d="M84 60q21 11 16 29-4 15-26 17-14 0-21-8 19 1 25-12 5-9 6-26Z"/>
-        <path fill="#77dea3" d="M48 94q8-5 15 0l1 12q13-2 13 6 0 5-6 5H50q-5 0-5-5Z"/>
-        <path class="scarf" fill="#ffb76d" d="M60 58q-21 2-38-8l4 13-6 7q26 8 44-3Z"/>
-        <path fill="#ffcf72" d="M57 54q17 8 41 4l1 9q-16 9-40 1-6-2-5-7Z"/>
-        <path fill="url(#skin)" d="M54 45V29Q54 9 75 7q13-2 24 3 7 2 11 11l2 5 12 1q13 2 13 14v5q0 13-16 16l-38 3Q55 64 54 45Z"/>
-        <path fill="#b5eea2" stroke="none" d="M78 51q22 1 57-10v6q0 12-15 14l-34 3q-14-1-20-7 5-5 12-6Z"/>
-        <path d="M65 26q3-9 15-11" stroke="#e8ffc1" stroke-linecap="round"/>
-        <path d="M78 22q5-5 11-2m-13 58q8 8 14 2l4-2" stroke="#31836d" stroke-linecap="round"/>
-        <g class="eye" stroke="none">
-          <ellipse cx="86" cy="34" rx="5.5" ry="8" fill="#352547"/>
-          <ellipse cx="87.6" cy="31.5" rx="1.8" ry="2.4" fill="#fff9ec"/>
-        </g>
-        <ellipse cx="124" cy="36" rx="2.7" ry="1.8" fill="#398a76" stroke="none"/>
-        <ellipse cx="100" cy="47" rx="7" ry="3.6" fill="#ffa5a2" stroke="none"/>
-        <path d="M112 48q8 5 14-1" stroke-width="2" stroke-linecap="round"/>
-      </g>
+    <g transform="translate({dino_x} {floor - 230}) scale(10)" shape-rendering="crispEdges">
+      <g class="mascot">{pixels}<path fill="#342744" d="M9 18h3v4h2v1H9zm5 0h3v3h2v1h-5z"/></g>
+    </g>
+    <g class="clouds" transform="translate(0 0)">
+      <use href="#cloud" fill="#fff5e9" transform="translate({width - 178} 8) scale(1.85 1.15)"/>
+      <text x="{width - 101}" y="38" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="15" fill="#664961">Vassel Goleyu</text>
     </g>
     <g class="night" fill="#fff3ff" font-family="system-ui, sans-serif" font-weight="900" font-size="{88 if compact else 108}" letter-spacing="-7">
       <text x="{cursor}" y="{title_y}">Dino</text>

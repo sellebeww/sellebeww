@@ -41,6 +41,7 @@ let lift = 0, velocity = 0, jumpBuffer = 0, spawnIn = 0;
 let obstacles = [];
 let dust = [];
 let previousFrame = 0;
+let runSkyStart = 0;
 
 function readBest() {
   try { return Number(localStorage.getItem('dino-offline-best')) || 0; }
@@ -56,7 +57,7 @@ function saveBest() {
 
 function resize() {
   const bounds = stage.getBoundingClientRect();
-  ratio = Math.min(devicePixelRatio || 1, 2);
+  ratio = .72;
   canvas.width = Math.round(bounds.width * ratio);
   canvas.height = Math.round(bounds.height * ratio);
   unit = Math.min(1.2, Math.max(.76, bounds.width / 900));
@@ -97,66 +98,70 @@ function gradient(y, end, color, bottom) {
   return blend;
 }
 
-const dino = {
-  plates: new Path2D('M20 74 12 61q-1-4 4-4l14 3-2-15q0-5 5-4l13 5 2-15q1-5 6-3l14 7-4 38Z'),
-  body: new Path2D('M89 43q0-18-12-17-17-2-23 20l-6 18Q38 78 21 78 11 78 5 70 1 66 1 74q3 17 23 20 10 2 18-1 8 13 27 13 20 0 29-12 9-15-1-31Z'),
-  belly: new Path2D('M84 60q21 11 16 29-4 15-26 17-14 0-21-8 19 1 25-12 5-9 6-26Z'),
-  foot: new Path2D('M-8-5q8-5 15 0l1 12q13-2 13 6 0 5-6 5H-6q-5 0-5-5Z'),
-  toes: new Path2D('M10 11v4m5-4v4'),
-  scarfTail: new Path2D('M-3-3q-21 2-38-8l4 13-6 7q26 8 44-3Z'),
-  scarf: new Path2D('M57 54q17 8 41 4l1 9q-16 9-40 1-6-2-5-7Z'),
-  head: new Path2D('M54 45V29Q54 9 75 7q13-2 24 3 7 2 11 11l2 5 12 1q13 2 13 14v5q0 13-16 16l-38 3Q55 64 54 45Z'),
-  snout: new Path2D('M78 51q22 1 57-10v6q0 12-15 14l-34 3q-14-1-20-7 5-5 12-6Z'),
-  smile: new Path2D('M112 48q8 5 14-1'),
-  brow: new Path2D('M78 22q5-5 11-2'),
-  arm: new Path2D('M76 78q8 8 14 2l4-2'),
-  shine: new Path2D('M65 26q3-9 15-11'),
+const spriteRows = [
+  "             vv v",
+  "            voovoo",
+  "           oggggggoo",
+  "          ogggggggggo",
+  "          oggghoogggo",
+  "          ogggwooggggooo",
+  "          oggggggbggggggo",
+  "          ogggggggggggggo",
+  "           ogggggooooooo",
+  "          oyyyyggggggo",
+  "         oyoyyyyooooo",
+  "       vogggoooo",
+  " o    vogggggghho",
+  " ogo oogggggggghhooo",
+  " oggogggggggggghgggo",
+  "  ogggggggggggghooo",
+  "   oogggggggggho",
+  "     ooggggggho",
+  "       ooggggo",
+  "         oooo"
+];
+const spriteColors = {
+  "o": "#342744",
+  "v": "#a678d0",
+  "g": "#75dea2",
+  "h": "#c5f69e",
+  "w": "#ffffff",
+  "b": "#ff9e9e",
+  "y": "#ffc55d"
 };
 
-function drawDino(x, y, size, age, running, airborne) {
-  const stride = running && !airborne ? Math.sin(age * 20) : 0;
-  const bob = airborne ? 0 : running ? Math.abs(stride) * -3 : Math.sin(age * 3) * 2;
+function drawDino(x, y, size, age, running, airborne, looking = false) {
+  const step = running && !airborne ? Math.sin(age * 18) : 0;
   pen.save();
-  pen.translate(x, y + bob * size);
-  pen.scale(size, size);
-  pen.translate(-64, -121);
-  function leg(xOffset, swing, color) {
-    pen.save();
-    pen.translate(xOffset, 99);
-    pen.rotate(swing);
-    shape(dino.foot, color, ink);
-    line(dino.toes, '#378d79', 1.2);
-    pen.restore();
+  pen.translate(x, y - Math.abs(step) * size * 2);
+  pen.scale(size * 4.8 * (looking ? -1 : 1), size * 4.8);
+  pen.translate(-12, -23);
+  for (const [index, row] of spriteRows.entries()) {
+    for (let col = 0; col < row.length; col++) {
+      if (row[col] === ' ') continue;
+      pen.fillStyle = row[col] === 'w' && age % 3.8 > 3.62 ? spriteColors.o : spriteColors[row[col]];
+      pen.fillRect(col, index, 1, 1);
+    }
   }
-  leg(73, stride * -.55 - (airborne ? .35 : 0), '#48b88e');
-  shape(dino.plates, '#a47ae3', ink);
-  shape(dino.body, gradient(40, 108, '#b7f881', '#51ce9e'), ink);
-  shape(dino.belly, '#e5f5a8');
-  oval(43, 82, 4, 2.6, '#51ba90');
-  oval(34, 87, 2.4, 1.7, '#51ba90');
-  leg(56, stride * .52 + (airborne ? .48 : 0), '#77dea3');
-  pen.save();
-  pen.translate(63, 61);
-  pen.rotate(Math.sin(age * (running ? 12 : 3)) * .11 - (airborne ? .16 : 0));
-  shape(dino.scarfTail, '#ffb76d', ink);
-  pen.restore();
-  shape(dino.scarf, '#ffcf72', ink);
-  oval(58, 62, 5, 5, '#ffd889');
-  shape(dino.head, gradient(8, 63, '#cfff9d', '#75dd9e'), ink);
-  shape(dino.snout, '#b5eea2');
-  line(dino.shine, '#e8ffc1', 3);
-  line(dino.brow, '#31836d', 2.3);
-  const blink = age % 4.3 > 4.15;
-  oval(86, 34, 5.5, blink ? 1.2 : 8, ink);
-  if (!blink) oval(87.6, 31.5, 1.8, 2.4, '#fff9ec');
-  oval(124, 36, 2.7, 1.8, '#398a76');
-  oval(100, 47, 7, 3.6, '#ffa5a2');
-  line(dino.smile, ink, 2);
-  line(dino.arm, '#307d6d', 3);
+  for (const [i, hip] of [9, 13].entries()) {
+    const stride = Math.round((i ? -step : step) * 2);
+    const knee = airborne ? i * 2 : Math.max(0, stride);
+    pen.fillStyle = spriteColors.o;
+    pen.fillRect(hip, 18, 3, 4 - knee);
+    pen.fillRect(hip + Math.min(0, stride), 21 - knee, 4 + Math.abs(stride), 2);
+    pen.fillStyle = spriteColors.g;
+    pen.fillRect(hip + 1, 19, 1, 2);
+  }
+  if (points >= 1000) {
+    const drop = (age * 6) % 4;
+    pen.fillStyle = '#4aafff';
+    pen.fillRect(9, 1 + drop, 1, 2);
+    pen.fillRect(8, 3 + drop, 3, 2);
+  }
   pen.restore();
 }
 
-const cloud = new Path2D('M2 23q0-9 13-10 4-12 17-12 16-1 20 12 11-5 17 4 13-1 13 8 0 8-10 8H12Q2 33 2 23Z');
+const cloud = new Path2D('M0 22h8V14h12V6h9V0h15v5h10v9h12v5h11v6h6v7H0Z');
 const farHill = new Path2D('M0 153V112l43-45q17-18 36 2l35 31 44-67q23-36 49 0l70 83 28-16q19-13 36 0l59 37v16Z');
 const nearHill = new Path2D('M0 111V94l33-22q40-26 75-8l30 19 62-55q18-16 41 2l45 44 38-11q18-7 41 5l35 26v17Z');
 const frond = new Path2D('M0 0q-22-9-19-34 12 4 19 28-7-22 4-40 12 14-1 39 17-30 30-25-2 22-33 32Z');
@@ -186,11 +191,22 @@ function paintObstacle(x, y, type, demo) {
     shape(rockFace, '#d0b6ec');
     line(rockShine, '#7956a4', 2);
   } else {
-    plant(11, 0, .83, '#48b998', -.17);
-    plant(29, 0, 1.23, '#67d4a1', .2);
-    oval(24, -27, 5, 4.5, '#ffcf79');
-    oval(32, -37, 5, 4.5, '#f7a2b9');
-    if (demo) oval(4, -18, 3, 3, '#ffdc86');
+    const tall = type === 'cactus';
+    const stem = tall ? 46 : 35;
+    pen.fillStyle = ink;
+    pen.fillRect(16, -stem, 15, stem);
+    pen.fillRect(5, -28, 9, 17);
+    pen.fillRect(8, -17, 12, 8);
+    pen.fillRect(32, -34, 8, 17);
+    pen.fillRect(27, -22, 13, 8);
+    pen.fillStyle = '#56bd96';
+    pen.fillRect(19, -stem + 3, 9, stem - 3);
+    pen.fillRect(8, -25, 3, 13);
+    pen.fillRect(35, -31, 3, 12);
+    pen.fillStyle = '#a7f3a8';
+    pen.fillRect(21, -stem + 5, 2, stem - 8);
+    pen.fillStyle = '#ff91ac';
+    pen.fillRect(20, -stem - 3, 7, 5);
   }
   pen.restore();
 }
@@ -240,7 +256,7 @@ function drawWorld(time, age) {
   pen.fillRect(0, 0, width, height);
 
   const orbX = width * (mobile ? .74 : .73);
-  const orbY = floor * (mobile ? .56 : .45) + 15 * dusk;
+  const orbY = floor * (mobile ? .56 : .45) - 52 * Math.max(0, Math.sin(time / 48 * Math.PI * 2)) + 22 * dusk;
   pen.globalAlpha = 1 - night;
   for (let ring = 3; ring >= 1; ring--) {
     oval(orbX, orbY, 47 + ring * 13, 47 + ring * 13, '#fff3b624');
@@ -274,6 +290,18 @@ function drawWorld(time, age) {
     shape(cloud, mist);
     pen.restore();
   }
+  pen.save();
+  pen.globalAlpha = .93;
+  const cloudX = width * (mobile ? .63 : .70) + Math.sin(age * .22) * 13;
+  const cloudY = mobile ? 111 : 92;
+  pen.translate(cloudX - 86, cloudY + Math.sin(age * .45) * 3);
+  pen.scale(2.1, 1.3);
+  shape(cloud, mist);
+  pen.restore();
+  pen.font = 'bold 16px monospace';
+  pen.fillStyle = night > .55 ? '#fff6df' : '#644867';
+  pen.textAlign = 'center';
+  pen.fillText('Vassel Goleyu', cloudX, cloudY + 32 + Math.sin(age * .45) * 3);
   pen.globalAlpha = (1 - night) * .62;
   for (let i = 0; i < 4; i++) {
     const x = width * .77 + i * 23 - Math.sin(age * .55) * 21;
@@ -327,15 +355,25 @@ function demoSize() { return stage.clientWidth <= 660 ? 1.03 : width < 750 ? 1.4
 function render() {
   const preview = state === 'ready';
   const age = preview ? (motion.matches ? 0 : idle) : elapsed;
-  drawWorld(age, age);
+  drawWorld(preview ? age : runSkyStart + elapsed, age);
   if (preview) {
     const desktop = stage.clientWidth > 660;
-    const x = width * (desktop ? .73 : .69);
+    const t = age;
+    const looking = (t >= 3 && t < 4.1) || (t >= 5 && t < 6.3);
+    const anchor = width * (desktop ? .73 : .65);
+    const x = anchor - Math.max(0, 1 - t / 1.35) * 62;
+    const hop = t >= 1.45 && t <= 2.35 ? Math.sin((t - 1.45) / .9 * Math.PI) * 60 : 0;
     const size = demoSize();
-    oval(x + 3, floor + 3, size * 59, 7, '#29233953');
-    drawDino(x, floor, size, age, false, false);
-    paintObstacle(width * (desktop ? .89 : .19), floor, 'rock', true);
-    if (desktop) paintObstacle(width * .53, floor, 'fern', true);
+    const propX = anchor + (1.9 - t) * 150;
+    if (propX > -55) paintObstacle(propX, floor, 'rock');
+    oval(x, floor + 3, size * 48, 6, '#29233953');
+    drawDino(x, floor - hop, size, age, !looking, hop > 0, looking);
+    if (t >= 5.1 && t < 6.5) {
+      pen.font = 'bold 32px monospace';
+      pen.fillStyle = '#59365f';
+      pen.fillText('?', x + 21, floor - size * 116 - Math.sin(t * 6) * 4);
+    }
+    if (motion.matches || t >= 6.5) play.hidden = false;
     return;
   }
 
@@ -345,7 +383,7 @@ function render() {
     oval(particle.x, particle.y, particle.radius, particle.radius * .8, '#fff1c3');
   }
   pen.globalAlpha = 1;
-  const x = playerX();
+  const x = playerX() + (width * (stage.clientWidth <= 660 ? .65 : .73) - playerX()) * Math.max(0, 1 - elapsed / .45) ** 2;
   oval(x + 4, floor + 2, Math.max(12, 36 - lift * .15), 4, '#2c24435e');
   drawDino(x, floor - lift, .65, age, state === 'running', lift > 0);
 }
@@ -378,6 +416,7 @@ function puff(count) {
 }
 
 function start() {
+  if (state === 'ready') runSkyStart = motion.matches ? 0 : idle;
   lift = velocity = elapsed = points = distance = jumpBuffer = 0;
   obstacles = [];
   dust = [];
@@ -396,6 +435,7 @@ function jump() {
 }
 
 function action(withJump) {
+  if (state === 'ready' && withJump) return;
   if (state === 'paused') {
     setState('running');
     announcement.textContent = 'Run resumed';
@@ -417,7 +457,7 @@ function pauseRun(focus) {
 
 function update(dt) {
   elapsed += dt;
-  const speed = Math.min(470, 252 + elapsed * 4.2);
+  const speed = Math.min(470, 252 + points * .16);
   distance += speed * dt;
   const earn = Math.floor(distance / 26);
   if (earn !== points) {
@@ -436,8 +476,8 @@ function update(dt) {
   }
   spawnIn -= dt;
   if (spawnIn <= 0) {
-    obstacles.push({ x: width + 20, type: Math.random() < .55 ? 'rock' : 'fern' });
-    spawnIn = 1.17 + Math.random() * .76;
+    obstacles.push({ x: width + 20, type: ['rock', 'cactus', 'small-cactus'][Math.floor(Math.random() * 3)] });
+    spawnIn = 1.48 - Math.min(.48, points / 2200) + Math.random() * .5;
   }
   const x = playerX();
   for (const obstacle of obstacles) {
@@ -445,6 +485,8 @@ function update(dt) {
     const obstacleHeight = obstacle.type === 'rock' ? 30 : 38;
     const obstacleWidth = obstacle.type === 'rock' ? 43 : 38;
     if (x + 27 > obstacle.x + 5 && x - 12 < obstacle.x + obstacleWidth && lift + 6 < obstacleHeight) {
+      puff(12);
+      stage.animate([{ transform: 'translateX(-3px)' }, { transform: 'translateX(3px)' }, { transform: 'none' }], { duration: motion.matches ? 0 : 180 });
       saveBest();
       setState('over');
       if (document.activeElement === pause || document.activeElement === document.body) {

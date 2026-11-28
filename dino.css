@@ -132,3 +132,11 @@ kbd { display: inline-block; color: #f6efff; padding: 3px 6px; border: 1px solid
   .brand-name { letter-spacing: 0; }
   .shell { padding-inline: 10px; }
 }
+canvas { image-rendering: pixelated; }
+.socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin-top: 18px; }
+.socials a { display: inline-flex; border-radius: 10px; background: #f6efff; transition: transform .22s; }
+.socials a:is(:hover,:focus-visible) { transform: translateY(-4px) rotate(-2deg); }
+.socials a:nth-child(2):is(:hover,:focus-visible) { transform: scale(1.06); }
+.socials a:nth-child(3):is(:hover,:focus-visible) { transform: translateY(-4px) rotate(2deg); }
+.socials img { width: clamp(91px, 24vw, 178px); height: auto; }
+@media (prefers-reduced-motion: reduce) { .socials a { transition: none; } }
