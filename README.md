@@ -1,4 +1,4 @@
-<a href="#play-dino-offline">
+<a href="https://github.com/sellebeww/sellebeww/raw/refs/heads/main/assets/dino-offline.zip">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/dino-offline-mobile.svg">
     <img src="./assets/dino-offline.svg" width="100%" alt="Dino Offline from Web AI Design Automation. A mint dinosaur wearing a golden scarf runs through a landscape that changes from sunrise to night.">
@@ -28,9 +28,7 @@
 
 ### Play Dino Offline
 
-Download this repository and open **`index.html`** in your browser to play offline. Watch the pixel dino’s opening scene, then select **Play**. Press **Space** or **↑**, click, or tap to jump over rocks and cacti. Press **Esc** or **P** to pause. The world cycles from morning through daytime, afternoon, and night.
-
-If you serve the repository root on GitHub Pages or another HTTPS host, the browser saves the game for offline play after the first visit.
+[Download Dino Offline (ZIP)](https://github.com/sellebeww/sellebeww/raw/refs/heads/main/assets/dino-offline.zip), extract it, and open **`index.html`** in your browser to play offline. Watch the pixel dino’s opening scene, then select **Play**. Press **Space** or **↑**, click, or tap to jump over rocks and cacti. Press **Esc** or **P** to pause. The world cycles from morning through daytime, afternoon, and night.
 
 ### 🧑‍💻 A little about me
 

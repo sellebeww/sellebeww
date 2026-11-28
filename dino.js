@@ -290,18 +290,6 @@ function drawWorld(time, age) {
     shape(cloud, mist);
     pen.restore();
   }
-  pen.save();
-  pen.globalAlpha = .93;
-  const cloudX = width * (mobile ? .63 : .70) + Math.sin(age * .22) * 13;
-  const cloudY = mobile ? 111 : 92;
-  pen.translate(cloudX - 86, cloudY + Math.sin(age * .45) * 3);
-  pen.scale(2.1, 1.3);
-  shape(cloud, mist);
-  pen.restore();
-  pen.font = 'bold 16px monospace';
-  pen.fillStyle = night > .55 ? '#fff6df' : '#644867';
-  pen.textAlign = 'center';
-  pen.fillText('Vassel Goleyu', cloudX, cloudY + 32 + Math.sin(age * .45) * 3);
   pen.globalAlpha = (1 - night) * .62;
   for (let i = 0; i < 4; i++) {
     const x = width * .77 + i * 23 - Math.sin(age * .55) * 21;

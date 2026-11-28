@@ -140,3 +140,19 @@ canvas { image-rendering: pixelated; }
 .socials a:nth-child(3):is(:hover,:focus-visible) { transform: translateY(-4px) rotate(2deg); }
 .socials img { width: clamp(91px, 24vw, 178px); height: auto; }
 @media (prefers-reduced-motion: reduce) { .socials a { transition: none; } }
+
+.cloud-name {
+  position: absolute;
+  width: min(36%, 370px);
+  right: 17%;
+  top: 13%;
+  pointer-events: none;
+  animation: cloud-drift 9s ease-in-out infinite alternate;
+}
+@keyframes cloud-drift { to { transform: translate(-10px, 4px); } }
+@media (max-width: 660px) {
+  .cloud-name { width: 64%; right: 5%; top: 15%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud-name { animation: none; }
+}

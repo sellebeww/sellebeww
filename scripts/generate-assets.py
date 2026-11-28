@@ -27,12 +27,52 @@ def motion_style(css):
   </style>'''
 
 
+def cloud_letters(placement=""):
+    """Draw the name as overlapping cloud puffs along each letter's strokes."""
+    import math
+    glyphs = {
+        "V": (18, [[(0, 1), (8, 24), (17, 1)]]),
+        "a": (13, [[(11, 12), (6, 10), (1, 13), (0, 20), (3, 24), (7, 24), (11, 19)], [(12, 10), (12, 24)]]),
+        "s": (12, [[(11, 11), (6, 10), (1, 12), (1, 15), (5, 17), (9, 18), (11, 21), (8, 24), (2, 24), (0, 23)]]),
+        "e": (13, [[(1, 18), (12, 16), (11, 12), (7, 10), (3, 11), (0, 16), (1, 21), (5, 24), (10, 24), (12, 22)]]),
+        "l": (5, [[(1, 1), (1, 21), (2, 24), (5, 24)]]),
+        "G": (19, [[(17, 4), (12, 1), (6, 2), (2, 6), (0, 13), (2, 20), (7, 24), (13, 24), (18, 21), (18, 14), (11, 14)]]),
+        "o": (14, [[(7, 10), (2, 12), (0, 17), (2, 22), (6, 24), (11, 23), (14, 19), (13, 14), (11, 11), (7, 10)]]),
+        "y": (14, [[(0, 10), (6, 23)], [(13, 10), (5, 29), (2, 32), (0, 32)]]),
+        "u": (14, [[(0, 10), (0, 19), (2, 23), (6, 24), (10, 22), (13, 18)], [(13, 10), (13, 24)]]),
+    }
+    clouds = []
+    left = 5
+    for letter in "Vassel Goleyu":
+        if letter == " ":
+            left += 11
+            continue
+        advance, strokes = glyphs[letter]
+        for stroke in strokes:
+            for (x, y), (end_x, end_y) in zip(stroke, stroke[1:]):
+                count = math.ceil(math.hypot(end_x - x, end_y - y) / 3.4)
+                for n in range(count):
+                    cx = left + x + (end_x - x) * n / count
+                    cy = 5 + y + (end_y - y) * n / count
+                    clouds.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{2.7 + .35 * (len(clouds) % 2):.2f}"/>')
+            clouds.append(f'<circle cx="{left + end_x}" cy="{5 + end_y}" r="2.8"/>')
+        left += advance + 8
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" {placement} viewBox="0 0 {left} 43" role="img" aria-label="Vassel Goleyu">
+      <defs><g id="puffs">{''.join(clouds)}</g></defs>
+      <use href="#puffs" transform="translate(0 1.8)" fill="#a486aa" stroke="#a486aa" stroke-width=".8"/>
+      <use href="#puffs" fill="#ffe9e3"/>
+      <use href="#puffs" transform="translate(0 -.8)" fill="#fffaf1"/>
+    </svg>'''
+
+
 def banner(compact):
     width, height = (480, 560) if compact else (960, 410)
     floor = height - 52
     cursor = 28 if compact else 47
     title_y = 136 if compact else 150
-    tag_width = 164
+    cloud_width = 310 if compact else 378
+    cloud_placement = f'x="{width - cloud_width - 30}" y="12" width="{cloud_width}" height="58"'
+    tag_width = 192
     dino_x, dino_y, scale = (196, 278, 2) if compact else (584, 118, 2)
     sun_x, sun_y = (365, 320) if compact else (744, 181)
     import json
@@ -126,9 +166,8 @@ def banner(compact):
     <g transform="translate({dino_x} {floor - 230}) scale(10)" shape-rendering="crispEdges">
       <g class="mascot">{pixels}<path fill="#342744" d="M9 18h3v4h2v1H9zm5 0h3v3h2v1h-5z"/></g>
     </g>
-    <g class="clouds" transform="translate(0 0)">
-      <use href="#cloud" fill="#fff5e9" transform="translate({width - 178} 8) scale(1.85 1.15)"/>
-      <text x="{width - 101}" y="38" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="15" fill="#664961">Vassel Goleyu</text>
+    <g class="clouds">
+      {cloud_letters(cloud_placement)}
     </g>
     <g class="night" fill="#fff3ff" font-family="system-ui, sans-serif" font-weight="900" font-size="{88 if compact else 108}" letter-spacing="-7">
       <text x="{cursor}" y="{title_y}">Dino</text>
@@ -141,8 +180,8 @@ def banner(compact):
     <g transform="translate({cursor} {title_y + (101 if compact else 121)})" font-family="system-ui, sans-serif" font-size="16" font-weight="800">
       <rect y="4" width="{tag_width}" height="38" rx="9" fill="#352547"/>
       <rect width="{tag_width}" height="38" rx="9" fill="#c9ff9a" stroke="#352547"/>
-      <path d="M15 12l12 7-12 7Z" fill="#352547"/>
-      <text x="36" y="24" fill="#352547">Play Dino Offline</text>
+      <path d="M19 10h5v9h4l-6.5 7L15 19h4Z" fill="#352547"/>
+      <text x="36" y="24" fill="#352547">Download game</text>
     </g>
     <text x="{cursor}" y="{height - 19}" fill="#fff4e7" font-family="monospace" font-weight="700" font-size="{16 if compact else 17}" letter-spacing="1.6">WEB AI DESIGN AUTOMATION</text>
   </g>
@@ -309,6 +348,7 @@ def social_badge(name, label, handle, color, icon):
 
 if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
+    write_svg("cloud-name.svg", cloud_letters())
     banner(False)
     banner(True)
     for group in BADGE_GROUPS.values():
