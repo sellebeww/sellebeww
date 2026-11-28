@@ -13,22 +13,23 @@ from xml.sax.saxutils import escape
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 PALETTES = {
     "light": {
-        "bg": "#FFF9F3", "border": "#E5DCEC", "ink": "#302443",
-        "muted": "#71647E", "grid": "#CBBADC", "panel": "#EDE2FF",
-        "halo": "#FFE6A9", "orbit": "#C7B2EB", "ground": "#E2D9F3",
-        "purple": "#7650C4", "pink": "#CF426F", "mint": "#197D73",
-        "pill": "#EEE4FF", "bubble": "#FFFFFF",
+        "bg": "#FCF3DF", "border": "#CEB894", "ink": "#263429",
+        "muted": "#5F624B", "grid": "#AB9067", "panel": "#E7C699",
+        "sky_top": "#C4DED1", "sky_bottom": "#FFE2A2", "ridge": "#89A68A",
+        "pine": "#456D55", "pine_near": "#285442", "ground": "#BC8A61",
+        "accent": "#34644A", "pink": "#A0442A", "mint": "#38715A",
+        "pill": "#E8E8C9", "bubble": "#FFF2D6",
     },
     "dark": {
-        "bg": "#1D1830", "border": "#4C3A68", "ink": "#FFF3E1",
-        "muted": "#C3B3D9", "grid": "#735A95", "panel": "#35264F",
-        "halo": "#63426B", "orbit": "#8E67BD", "ground": "#392D50",
-        "purple": "#BAA0FF", "pink": "#FF8CB4", "mint": "#6EEAD2",
-        "pill": "#3A2A55", "bubble": "#392B50",
+        "bg": "#1F3029", "border": "#677052", "ink": "#FFF0D2",
+        "muted": "#CBD8B7", "grid": "#849473", "panel": "#71503B",
+        "sky_top": "#2E5652", "sky_bottom": "#C1905F", "ridge": "#466D59",
+        "pine": "#315747", "pine_near": "#213F35", "ground": "#8A5D44",
+        "accent": "#B9D8A6", "pink": "#F8AF80", "mint": "#9DDCBD",
+        "pill": "#304A39", "bubble": "#354435",
     },
 }
-OUTLINE = "#342543"
-
+OUTLINE = "#3F2D23"
 
 def svg_open(width, height, title, description):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" fill="none" role="img" aria-labelledby="title desc">
@@ -182,7 +183,7 @@ def status_pill(p, x, y, scale=1):
       <rect width="244" height="32" rx="16" fill="{p['pill']}"/>
       <circle class="status-ring" cx="17" cy="16" r="4" stroke="{p['mint']}" opacity="0"/>
       <circle cx="17" cy="16" r="4" fill="{p['mint']}"/>
-      <g font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="12" fill="{p['purple']}">
+      <g font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="12" fill="{p['accent']}">
         <text class="status" x="31" y="21">cooking up cool things</text>
         <text class="status status-two" x="31" y="21" opacity="0">stay curious. stay wild.</text>
         <text class="status status-three" x="31" y="21" opacity="0">100% cat-titude</text>
@@ -190,37 +191,48 @@ def status_pill(p, x, y, scale=1):
     </g>'''
 
 
-def confetti():
-    pieces = [("#FFBE4F", -55, -40, -70), ("#7CE6C8", -30, -65, 60),
-              ("#B78BFF", 2, -76, -110), ("#FF82AD", 33, -58, 110),
-              ("#75CFFF", 60, -36, -80), ("#FFAD73", 70, -9, 70)]
-    return "\n".join(
-        f'<rect class="confetti" x="238" y="94" width="5" height="9" rx="2" fill="{color}" opacity="0" style="--dx:{dx}px;--dy:{dy}px;--turn:{turn}deg"/>'
-        for color, dx, dy, turn in pieces)
-
-
 def scene(p):
     return f'''
   <g stroke-linecap="round" stroke-linejoin="round">
-    <rect x="38" y="18" width="356" height="252" rx="110" fill="{p['panel']}"/>
-    <circle cx="237" cy="139" r="96" fill="{p['halo']}"/>
-    <path d="M146 113h182m-187 20h191m-189 20h187m-181 20h174" stroke="{p['pink']}" stroke-width="2" opacity=".16"/>
-    <ellipse cx="237" cy="139" rx="145" ry="89" transform="rotate(-24 237 139)" stroke="{p['orbit']}" stroke-width="2" stroke-dasharray="4 8"/>
-    <g class="orbit"><circle cx="348" cy="139" r="6" fill="#FF83B5"/><path d="m126 133 2 5 5 1-5 2-2 5-2-5-5-2 5-1Z" fill="#54CFCA"/></g>
-    <ellipse cx="225" cy="285" rx="180" ry="16" fill="{p['ground']}"/>
-    <!-- Candy cactus and a striped pink pot. -->
-    <g class="plant">
-      <path d="M64 221v-66m0 43H48q-10 0-10-10v-12m26 3h16q10 0 10-10v-7" stroke="{OUTLINE}" stroke-width="20"/>
-      <path d="M64 221v-66m0 43H48q-10 0-10-10v-12m26 3h16q10 0 10-10v-7" stroke="#60D7B2" stroke-width="15"/>
-      <path d="M62 157v49m-23-27v8m50-23v6" stroke="#C1FFE5" stroke-width="2"/>
-      <path class="sparkle" d="m63 135 3 8 9-2-5 8 5 6-10-1-5 7-1-10-8-3 9-3Z" fill="#F888BA"/>
+    <rect x="20" y="13" width="397" height="288" rx="24" fill="#513829" opacity=".18" transform="translate(0 5)"/>
+    <rect x="20" y="13" width="397" height="288" rx="24" fill="{p['panel']}" stroke="#8E694D" stroke-width="2"/>
+    <g stroke="#73472E" stroke-width="2" opacity=".26">
+      <path d="M24 56h390M22 100h393M22 145h393M22 190h393M22 235h393"/>
+      <path d="M40 34q18-9 52 0m272 88q19-8 38 0M33 164q11-5 37 0m265 59q37-9 64 0"/>
     </g>
-    <path d="m40 220 6 38q1 9 10 9h16q9 0 10-9l6-38Z" fill="#FF97B2" stroke="{OUTLINE}" stroke-width="2.5"/>
-    <path d="m47 233 36 0m-33 12h30" stroke="#FFD4DE" stroke-width="4"/>
-    <rect x="37" y="214" width="54" height="11" rx="5" fill="#F973A4" stroke="{OUTLINE}" stroke-width="2.5"/>
+    <rect x="84" y="32" width="279" height="181" rx="16" fill="#6B4932" stroke="#4C3429" stroke-width="3"/>
+    <g clip-path="url(#window)">
+      <rect x="94" y="42" width="259" height="157" fill="url(#woodland-sky)"/>
+      <circle cx="144" cy="88" r="28" fill="#FFF0B3" opacity=".26"/>
+      <circle cx="144" cy="88" r="20" fill="#FFDA88"/>
+      <path d="M84 155l58-40 28 12 47-38 41 35 25-26 75 60v50H84Z" fill="{p['ridge']}"/>
+      <g fill="{p['pine']}">
+        <use href="#fir" transform="translate(103 192) scale(.86)"/>
+        <use href="#fir" transform="translate(164 186) scale(.63)"/>
+        <use href="#fir" transform="translate(267 183) scale(.74)"/>
+        <use href="#fir" transform="translate(328 190) scale(.99)"/>
+      </g>
+      <g fill="{p['pine_near']}">
+        <use href="#fir" transform="translate(119 207) scale(1.24)"/>
+        <use href="#fir" transform="translate(317 207) scale(1.15)"/>
+        <use href="#fir" transform="translate(352 209) scale(.79)"/>
+      </g>
+      <path d="M213 39v169m-128-85h273" stroke="#775438" stroke-width="7"/>
+      <path d="M213 39v169m-128-85h273" stroke="#D2A77C" stroke-width="2" opacity=".64"/>
+    </g>
+    <path d="M79 204h289" stroke="#513728" stroke-width="9"/>
+    <path d="M79 201h289" stroke="#B78257" stroke-width="5"/>
+    <path d="M29 257h379v20q0 16-16 16H44q-15 0-15-15Z" fill="{p['ground']}"/>
+    <g class="plant">
+      <path d="M62 229q1-24 0-64m0 49q-8-25-25-34m26 31q6-22 23-32" stroke="#3C6446" stroke-width="3"/>
+      <path d="M62 181q-16-8-7-24 14 7 7 24Zm-12 14q-15-1-18-15 14-5 18 15Zm23 0q1-15 17-17 3 15-17 17Zm-13 17q-17 2-24-10 13-8 24 10Zm7 2q7-15 19-11-1 12-19 11Z" fill="#60995C"/>
+    </g>
+    <path d="m43 223 6 29q2 8 9 8h13q8 0 10-8l6-29Z" fill="#BC694A" stroke="{OUTLINE}" stroke-width="2.5"/>
+    <path d="M51 234h27m-25 10h22" stroke="#E6966C" stroke-width="3"/>
+    <rect x="40" y="219" width="50" height="10" rx="4" fill="#DF8E64" stroke="{OUTLINE}" stroke-width="2"/>
     {lion()}
-    <path d="M110 276v17m230-17v17" stroke="#A388D0" stroke-width="8"/>
-    <rect x="84" y="263" width="288" height="13" rx="6.5" fill="#79DECF" stroke="{OUTLINE}" stroke-width="2.5"/>
+    <path d="M110 276v17m230-17v17" stroke="#70482F" stroke-width="8"/>
+    <rect x="84" y="263" width="288" height="13" rx="6.5" fill="#D79D65" stroke="{OUTLINE}" stroke-width="2.5"/>
     {paws()}
     <path d="M358 232h7c13 0 13 18 0 18h-7" stroke="#B9863D" stroke-width="5"/>
     <path d="M330 227h30v25q0 11-11 11h-8q-11 0-11-11Z" fill="#FFD069" stroke="{OUTLINE}" stroke-width="2.5"/>
@@ -228,19 +240,19 @@ def scene(p):
     <g stroke="{p['pink']}" stroke-width="2" opacity=".7">
       <path class="steam" d="M339 218c-8-8 6-11 0-20"/><path class="steam steam-two" d="M351 218c-8-8 6-11 0-20"/>
     </g>
-    <path d="m119 195 113 0a7 7 0 0 1 7 6l12 57H127l-15-54a7 7 0 0 1 7-9Z" fill="#7258BE" stroke="{OUTLINE}" stroke-width="3"/>
+    <path d="m119 195 113 0a7 7 0 0 1 7 6l12 57H127l-15-54a7 7 0 0 1 7-9Z" fill="#31534D" stroke="{OUTLINE}" stroke-width="3"/>
     <g clip-path="url(#screen-clip)"><path class="screen-glint" d="m112 194h25l28 65h-25Z" fill="#FFFFFF" opacity="0"/></g>
     <path class="screen-code" d="m156 219-10 9 14 9m41-18 14 9-10 9m-21-23-6 27" stroke="#8BFFE0" stroke-width="3"/>
-    <path d="M122 258h139v4q0 5-5 5H128q-6 0-6-6Z" fill="#BBA0F4" stroke="{OUTLINE}" stroke-width="2.5"/>
+    <path d="M122 258h139v4q0 5-5 5H128q-6 0-6-6Z" fill="#709A84" stroke="{OUTLINE}" stroke-width="2.5"/>
     <path d="m221 199-5 9h5l-1 7 8-11h-5l3-5Z" fill="#FFACC7"/>
     <!-- Floating stickers and a tiny equalizer keep the scene playful. -->
     <path class="sparkle" d="M357 103v16m-8-8h16" stroke="#F7A643" stroke-width="3"/>
     <path class="sparkle sparkle-two" d="M112 65v12m-6-6h12" stroke="#C17CEA" stroke-width="3"/>
     <text class="float" x="108" y="149" fill="{p['mint']}" font-family="ui-monospace, Consolas, monospace" font-size="17">&lt;/&gt;</text>
-    <path class="float float-two" d="M355 168v-21l15-4v21m-15-13 15-4m-15 21c-9-7-14 6-6 6 4 0 6-3 6-6Zm15-4c-9-7-14 6-6 6 4 0 6-3 6-6Z" stroke="{p['purple']}" stroke-width="2.5"/>
+    <path class="float float-two" d="M355 168v-21l15-4v21m-15-13 15-4m-15 21c-9-7-14 6-6 6 4 0 6-3 6-6Zm15-4c-9-7-14 6-6 6 4 0 6-3 6-6Z" stroke="{p['accent']}" stroke-width="2.5"/>
     <g transform="translate(141 173)"><path class="float" d="M0 4C0-1 7-2 8 2 11-2 17-1 17 4c0 5-9 11-9 11S0 9 0 4Z" fill="#FF83AD"/></g>
     <g class="cheer">
-      <path d="M329 43h68a13 13 0 0 1 13 13v12a13 13 0 0 1-13 13h-49l-19 10 4-10h-4a13 13 0 0 1-13-13V56a13 13 0 0 1 13-13Z" fill="{p['bubble']}" stroke="{p['purple']}" stroke-width="2"/>
+      <path d="M329 43h68a13 13 0 0 1 13 13v12a13 13 0 0 1-13 13h-49l-19 10 4-10h-4a13 13 0 0 1-13-13V56a13 13 0 0 1 13-13Z" fill="{p['bubble']}" stroke="{p['accent']}" stroke-width="2"/>
       <text x="363" y="67" text-anchor="middle" fill="{p['pink']}" font-family="'Trebuchet MS', Arial, sans-serif" font-size="15" font-weight="700">meow.exe</text>
     </g>
     <g transform="translate(378 224)">
@@ -248,7 +260,6 @@ def scene(p):
       <rect class="eq eq-two" x="9" y="-7" width="5" height="26" rx="2.5" fill="#F478B0"/>
       <rect class="eq eq-three" x="18" y="-2" width="5" height="21" rx="2.5" fill="#8B76DC"/>
     </g>
-    {confetti()}
   </g>'''
 
 
@@ -256,12 +267,15 @@ def banner(theme, mobile=False):
     p = PALETTES[theme]
     width, height = (480, 610) if mobile else (960, 380)
     output = svg_open(width, height, "Small paws. Big ideas.",
-                      "A golden lion with a fluffy copper mane, neon sunglasses and a purple hoodie codes beside a candy cactus. Colorful confetti, music notes, and sparkles float around the desk.")
+                      "A golden lion codes at a wooden desk in a forest cabin. Evergreen trees and a golden sun are visible through the window.")
     output += motion_style(CHARACTER_MOTION + SCENE_MOTION)
     output += f'''
   <defs>
     {character_defs()}
-    <linearGradient id="rainbow"><stop stop-color="#A483EF"/><stop offset=".35" stop-color="#FB89B3"/><stop offset=".68" stop-color="#FFD074"/><stop offset="1" stop-color="#6BDDC6"/></linearGradient>
+    <linearGradient id="rainbow"><stop stop-color="#27614A"/><stop offset=".43" stop-color="#8CAA70"/><stop offset=".74" stop-color="#E8BA72"/><stop offset="1" stop-color="#AF5941"/></linearGradient>
+    <linearGradient id="woodland-sky" x2="0" y2="1"><stop stop-color="{p['sky_top']}"/><stop offset="1" stop-color="{p['sky_bottom']}"/></linearGradient>
+    <clipPath id="window"><rect x="94" y="42" width="259" height="157" rx="8"/></clipPath>
+    <path id="fir" d="M-3 0v-16h-23l14-20h-9l14-18h-7L0-79l14 25H7l14 18h-9l14 20H3V0Z"/>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r=".8" fill="{p['grid']}" opacity=".45"/></pattern>
     <clipPath id="card"><rect width="{width}" height="{height}" rx="24"/></clipPath>
     <clipPath id="screen-clip"><path d="m119 195 113 0a7 7 0 0 1 7 6l12 57H127l-15-54a7 7 0 0 1 7-9Z"/></clipPath>
@@ -276,7 +290,7 @@ def banner(theme, mobile=False):
     <text x="32" y="40" font-family="ui-monospace, Consolas, monospace" fill="{p['muted']}" font-size="20">sellebeww / lion.exe</text>
     <g font-family="'Trebuchet MS', Arial, sans-serif" font-size="53" font-weight="700" letter-spacing="-2">
       <text x="32" y="107" fill="{p['ink']}">Small paws.</text>
-      <text x="32" y="165"><tspan fill="{p['purple']}">Big </tspan><tspan fill="{p['pink']}">ideas.</tspan></text>
+      <text x="32" y="165"><tspan fill="{p['accent']}">Big </tspan><tspan fill="{p['pink']}">ideas.</tspan></text>
     </g>
     <path class="accent-stroke" d="M34 178q100-5 251 0" stroke="url(#rainbow)" stroke-width="4" stroke-linecap="round" stroke-dasharray="55 18 9 18"/>
     <g transform="translate(25 179)">{scene(p)}</g>
@@ -291,7 +305,7 @@ def banner(theme, mobile=False):
     <text x="46" y="52" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="{p['muted']}">sellebeww / lion.exe</text>
     <g font-family="'Trebuchet MS', Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-2">
       <text x="46" y="144" fill="{p['ink']}">Small paws.</text>
-      <text x="46" y="212"><tspan fill="{p['purple']}">Big </tspan><tspan fill="{p['pink']}">ideas.</tspan></text>
+      <text x="46" y="212"><tspan fill="{p['accent']}">Big </tspan><tspan fill="{p['pink']}">ideas.</tspan></text>
     </g>
     <path class="accent-stroke" d="M48 226q140-5 310 0" stroke="url(#rainbow)" stroke-width="4" stroke-linecap="round" stroke-dasharray="55 18 9 18"/>
     {status_pill(p, 46, 251)}

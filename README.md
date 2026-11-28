@@ -2,7 +2,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/tiger-arcade-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="./assets/tiger-arcade-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/tiger-arcade-dark.svg">
-  <img src="./assets/tiger-arcade.svg" width="100%" alt="Small paws. Big ideas. A golden lion with a fluffy copper mane, neon sunglasses and a purple hoodie codes, surrounded by colorful confetti, music notes, and a candy cactus.">
+  <img src="./assets/tiger-arcade.svg" width="100%" alt="Small paws. Big ideas. A golden lion codes at a wooden desk in a forest cabin overlooking evergreen trees.">
 </picture>
 
 <p align="center">
