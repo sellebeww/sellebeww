@@ -191,6 +191,29 @@ def status_pill(p, x, y, scale=1):
     </g>'''
 
 
+CABIN_MOTION = """
+    .cabin-sun { animation: sun-arc 24s linear infinite; }
+    .cabin-dusk { opacity: 0; animation: dusk 24s ease-in-out infinite; }
+    .cabin-night { opacity: 0; animation: night 24s ease-in-out infinite; }
+    .cabin-moon { animation: moon-arc 24s linear infinite; }
+    .cabin-star { animation: twinkle 3.4s ease-in-out infinite; }
+    .cabin-star:nth-child(2n) { animation-delay: -1.4s; }
+    .cabin-star:nth-child(3n) { animation-delay: -2.6s; }
+    @keyframes sun-arc {
+      0% { transform: translate(0, 0); opacity: 1; }
+      21% { transform: translate(69px, -27px); opacity: 1; }
+      40% { transform: translate(165px, 44px); opacity: .9; }
+      49% { transform: translate(179px, 83px); opacity: 0; }
+      79% { transform: translate(179px, 83px); opacity: 0; }
+      80% { transform: translate(-42px, 66px); opacity: 0; }
+      100% { transform: translate(0, 0); opacity: 1; }
+    }
+    @keyframes dusk { 0%, 21%, 52%, 79%, 100% { opacity: 0; } 40% { opacity: 1; } }
+    @keyframes night { 0%, 34%, 100% { opacity: 0; } 54%, 77% { opacity: 1; } }
+    @keyframes moon-arc { 32% { transform: translate(31px, 50px); } 56% { transform: translate(0, 0); } 79% { transform: translate(-103px, -9px); } 100% { transform: translate(-157px, 48px); } }
+"""
+
+
 def scene(p):
     return f'''
   <g stroke-linecap="round" stroke-linejoin="round">
@@ -203,8 +226,26 @@ def scene(p):
     <rect x="84" y="32" width="279" height="181" rx="16" fill="#6B4932" stroke="#4C3429" stroke-width="3"/>
     <g clip-path="url(#window)">
       <rect x="94" y="42" width="259" height="157" fill="url(#woodland-sky)"/>
-      <circle cx="144" cy="88" r="28" fill="#FFF0B3" opacity=".26"/>
-      <circle cx="144" cy="88" r="20" fill="#FFDA88"/>
+      <rect class="cabin-dusk" x="94" y="42" width="259" height="157" fill="url(#woodland-dusk)"/>
+      <rect class="cabin-night" x="94" y="42" width="259" height="157" fill="url(#woodland-night)"/>
+      <g class="cabin-sun">
+        <circle cx="144" cy="88" r="36" fill="url(#sun-halo)"/>
+        <circle cx="144" cy="88" r="17" fill="#FFE2A0"/>
+      </g>
+      <g class="cabin-night" fill="#FFF2CF">
+        <circle class="cabin-star" cx="106" cy="56" r="1.2"/>
+        <path class="cabin-star" d="M130 61v8m-4-4h8" stroke="#FFF2CF"/>
+        <circle class="cabin-star" cx="145" cy="91" r="1.2"/>
+        <circle class="cabin-star" cx="169" cy="53" r="1.5"/>
+        <circle class="cabin-star" cx="200" cy="79" r="1.2"/>
+        <circle class="cabin-star" cx="270" cy="58" r="1.3"/>
+        <path class="cabin-star" d="M331 60v8m-4-4h8" stroke="#FFF2CF"/>
+        <circle class="cabin-star" cx="350" cy="85" r="1.2"/>
+        <g class="cabin-moon">
+          <circle cx="297" cy="73" r="31" fill="url(#sun-halo)" opacity=".56"/>
+          <path d="M293 55a16 16 0 1 0 19 21 15 15 0 0 1-19-21Z"/>
+        </g>
+      </g>
       <path d="M84 155l58-40 28 12 47-38 41 35 25-26 75 60v50H84Z" fill="{p['ridge']}"/>
       <g fill="{p['pine']}">
         <use href="#fir" transform="translate(103 192) scale(.86)"/>
@@ -217,6 +258,7 @@ def scene(p):
         <use href="#fir" transform="translate(317 207) scale(1.15)"/>
         <use href="#fir" transform="translate(352 209) scale(.79)"/>
       </g>
+      <rect class="cabin-night" x="94" y="105" width="259" height="95" fill="url(#forest-shadow)"/>
       <path d="M213 39v169m-128-85h273" stroke="#775438" stroke-width="7"/>
       <path d="M213 39v169m-128-85h273" stroke="#D2A77C" stroke-width="2" opacity=".64"/>
     </g>
@@ -230,6 +272,12 @@ def scene(p):
     <path d="m43 223 6 29q2 8 9 8h13q8 0 10-8l6-29Z" fill="#BC694A" stroke="{OUTLINE}" stroke-width="2.5"/>
     <path d="M51 234h27m-25 10h22" stroke="#E6966C" stroke-width="3"/>
     <rect x="40" y="219" width="50" height="10" rx="4" fill="#DF8E64" stroke="{OUTLINE}" stroke-width="2"/>
+    <ellipse class="cabin-night" cx="368" cy="167" rx="72" ry="78" fill="url(#sun-halo)" opacity="0"/>
+    <ellipse cx="379" cy="188" rx="18" ry="25" fill="#4C3629"/>
+    <path d="M369 172h20l-2 27h-16Z" fill="#BA7951" stroke="#543A29" stroke-width="2"/>
+    <path d="M375 175h8l2 19h-12Z" fill="#F3BC71"/>
+    <path class="cabin-night" d="M375 175h8l2 19h-12Z" fill="#FFFAC7"/>
+    <path d="M375 171v-4a4 4 0 0 1 8 0v4m-14 28h20" stroke="#422D25" stroke-width="2"/>
     {lion()}
     <path d="M110 276v17m230-17v17" stroke="#70482F" stroke-width="8"/>
     <rect x="84" y="263" width="288" height="13" rx="6.5" fill="#D79D65" stroke="{OUTLINE}" stroke-width="2.5"/>
@@ -267,13 +315,17 @@ def banner(theme, mobile=False):
     p = PALETTES[theme]
     width, height = (480, 610) if mobile else (960, 380)
     output = svg_open(width, height, "Small paws. Big ideas.",
-                      "A golden lion codes at a wooden desk in a forest cabin. Evergreen trees and a golden sun are visible through the window.")
-    output += motion_style(CHARACTER_MOTION + SCENE_MOTION)
+                      "A golden lion codes at a wooden desk in a forest cabin. Through the window, daylight gives way to sunset, starlight and sunrise.")
+    output += motion_style(CHARACTER_MOTION + SCENE_MOTION + CABIN_MOTION)
     output += f'''
   <defs>
     {character_defs()}
     <linearGradient id="rainbow"><stop stop-color="#27614A"/><stop offset=".43" stop-color="#8CAA70"/><stop offset=".74" stop-color="#E8BA72"/><stop offset="1" stop-color="#AF5941"/></linearGradient>
     <linearGradient id="woodland-sky" x2="0" y2="1"><stop stop-color="{p['sky_top']}"/><stop offset="1" stop-color="{p['sky_bottom']}"/></linearGradient>
+    <linearGradient id="woodland-dusk" x2="0" y2="1"><stop stop-color="#A15F64"/><stop offset=".67" stop-color="#F6A46A"/><stop offset="1" stop-color="#F9C98D"/></linearGradient>
+    <linearGradient id="woodland-night" x2="0" y2="1"><stop stop-color="#14243D"/><stop offset="1" stop-color="#477283"/></linearGradient>
+    <linearGradient id="forest-shadow" x2="0" y2="1"><stop stop-color="#12242F" stop-opacity="0"/><stop offset="1" stop-color="#12242F" stop-opacity=".69"/></linearGradient>
+    <radialGradient id="sun-halo"><stop stop-color="#FFE0A0" stop-opacity=".58"/><stop offset="1" stop-color="#FFE0A0" stop-opacity="0"/></radialGradient>
     <clipPath id="window"><rect x="94" y="42" width="259" height="157" rx="8"/></clipPath>
     <path id="fir" d="M-3 0v-16h-23l14-20h-9l14-18h-7L0-79l14 25H7l14 18h-9l14 20H3V0Z"/>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r=".8" fill="{p['grid']}" opacity=".45"/></pattern>
@@ -317,7 +369,7 @@ def banner(theme, mobile=False):
   <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="23" stroke="{p['border']}" stroke-width="2"/>
 </svg>'''
     suffix = ("-mobile" if mobile else "") + ("-dark" if theme == "dark" else "")
-    write_svg(f"tiger-forest-cabin{suffix}.svg", output)
+    write_svg(f"tiger-forest-cabin-cycle{suffix}.svg", output)
 
 
 def stack_icon(name):
