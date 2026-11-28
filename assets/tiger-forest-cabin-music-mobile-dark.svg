@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="610" viewBox="0 0 480 610" fill="none" role="img" aria-labelledby="title desc">
   <title id="title">Small paws. Big ideas.</title>
-  <desc id="desc">A golden lion codes at a wooden desk in a forest cabin. Through the window, daylight gives way to sunset, starlight and sunrise.</desc><style>
+  <desc id="desc">A golden lion codes at a wooden desk in a forest cabin. A music display shows Passionfruit by Drake, and daylight fades into starlight through the window.</desc><style>
 
     .body-bob { transform-origin: 231px 278px; animation: breathe 3s ease-in-out infinite; }
     .head-bop { transform-origin: 236px 198px; animation: bop 3s ease-in-out infinite; }
@@ -56,6 +56,14 @@
     @keyframes night { 0%, 34%, 100% { opacity: 0; } 54%, 77% { opacity: 1; } }
     @keyframes moon-arc { 32% { transform: translate(31px, 50px); } 56% { transform: translate(0, 0); } 79% { transform: translate(-103px, -9px); } 100% { transform: translate(-157px, 48px); } }
 
+    .cabin-note { animation: note-drift 4s ease-in-out infinite; }
+    .cabin-charm { animation: note-drift 4.6s -1.9s ease-in-out infinite; }
+    .music-bar { transform-box: fill-box; transform-origin: bottom; animation: music-beat .9s ease-in-out infinite alternate; }
+    .music-bar:nth-child(2) { animation-delay: -.45s; }
+    .music-bar:nth-child(3) { animation-delay: -.7s; }
+    @keyframes note-drift { 0%, 100% { transform: translateY(1px); opacity: .58; } 50% { transform: translateY(-5px); opacity: 1; } }
+    @keyframes music-beat { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   </style>
   <defs>
@@ -66,32 +74,32 @@
     <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#183633"/><stop offset="1" stop-color="#284B40"/></linearGradient>
     <clipPath id="lenses"><path d="M187 128h45l-4 24a10 10 0 0 1-10 8h-18a10 10 0 0 1-10-8Zm61 0h45l-4 24a10 10 0 0 1-10 8h-18a10 10 0 0 1-10-8Z"/></clipPath>
     <linearGradient id="rainbow"><stop stop-color="#27614A"/><stop offset=".43" stop-color="#8CAA70"/><stop offset=".74" stop-color="#E8BA72"/><stop offset="1" stop-color="#AF5941"/></linearGradient>
-    <linearGradient id="woodland-sky" x2="0" y2="1"><stop stop-color="#C4DED1"/><stop offset="1" stop-color="#FFE2A2"/></linearGradient>
+    <linearGradient id="woodland-sky" x2="0" y2="1"><stop stop-color="#2E5652"/><stop offset="1" stop-color="#C1905F"/></linearGradient>
     <linearGradient id="woodland-dusk" x2="0" y2="1"><stop stop-color="#A15F64"/><stop offset=".67" stop-color="#F6A46A"/><stop offset="1" stop-color="#F9C98D"/></linearGradient>
     <linearGradient id="woodland-night" x2="0" y2="1"><stop stop-color="#14243D"/><stop offset="1" stop-color="#477283"/></linearGradient>
     <linearGradient id="forest-shadow" x2="0" y2="1"><stop stop-color="#12242F" stop-opacity="0"/><stop offset="1" stop-color="#12242F" stop-opacity=".69"/></linearGradient>
     <radialGradient id="sun-halo"><stop stop-color="#FFE0A0" stop-opacity=".58"/><stop offset="1" stop-color="#FFE0A0" stop-opacity="0"/></radialGradient>
     <clipPath id="window"><rect x="94" y="42" width="259" height="157" rx="8"/></clipPath>
     <path id="fir" d="M-3 0v-16h-23l14-20h-9l14-18h-7L0-79l14 25H7l14 18h-9l14 20H3V0Z"/>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r=".8" fill="#AB9067" opacity=".45"/></pattern>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r=".8" fill="#849473" opacity=".45"/></pattern>
     <clipPath id="card"><rect width="480" height="610" rx="24"/></clipPath>
     <clipPath id="screen-clip"><path d="m119 195 113 0a7 7 0 0 1 7 6l12 57H127l-15-54a7 7 0 0 1 7-9Z"/></clipPath>
   </defs>
   <g clip-path="url(#card)">
-    <rect width="480" height="610" fill="#FCF3DF"/>
+    <rect width="480" height="610" fill="#1F3029"/>
     <rect width="480" height="610" fill="url(#dots)"/>
     <rect width="480" height="5" fill="url(#rainbow)"/>
 
-    <text x="32" y="40" font-family="ui-monospace, Consolas, monospace" fill="#5F624B" font-size="20">sellebeww / lion.exe</text>
+    <text x="32" y="40" font-family="ui-monospace, Consolas, monospace" fill="#CBD8B7" font-size="20">sellebeww / lion.exe</text>
     <g font-family="'Trebuchet MS', Arial, sans-serif" font-size="53" font-weight="700" letter-spacing="-2">
-      <text x="32" y="107" fill="#263429">Small paws.</text>
-      <text x="32" y="165"><tspan fill="#34644A">Big </tspan><tspan fill="#A0442A">ideas.</tspan></text>
+      <text x="32" y="107" fill="#FFF0D2">Small paws.</text>
+      <text x="32" y="165"><tspan fill="#B9D8A6">Big </tspan><tspan fill="#F8AF80">ideas.</tspan></text>
     </g>
     <path class="accent-stroke" d="M34 178q100-5 251 0" stroke="url(#rainbow)" stroke-width="4" stroke-linecap="round" stroke-dasharray="55 18 9 18"/>
     <g transform="translate(25 179)">
   <g stroke-linecap="round" stroke-linejoin="round">
     <rect x="20" y="13" width="397" height="288" rx="24" fill="#513829" opacity=".18" transform="translate(0 5)"/>
-    <rect x="20" y="13" width="397" height="288" rx="24" fill="#E7C699" stroke="#8E694D" stroke-width="2"/>
+    <rect x="20" y="13" width="397" height="288" rx="24" fill="#71503B" stroke="#8E694D" stroke-width="2"/>
     <g stroke="#73472E" stroke-width="2" opacity=".26">
       <path d="M24 56h390M22 100h393M22 145h393M22 190h393M22 235h393"/>
       <path d="M40 34q18-9 52 0m272 88q19-8 38 0M33 164q11-5 37 0m265 59q37-9 64 0"/>
@@ -119,14 +127,14 @@
           <path d="M293 55a16 16 0 1 0 19 21 15 15 0 0 1-19-21Z"/>
         </g>
       </g>
-      <path d="M84 155l58-40 28 12 47-38 41 35 25-26 75 60v50H84Z" fill="#89A68A"/>
-      <g fill="#456D55">
+      <path d="M84 155l58-40 28 12 47-38 41 35 25-26 75 60v50H84Z" fill="#466D59"/>
+      <g fill="#315747">
         <use href="#fir" transform="translate(103 192) scale(.86)"/>
         <use href="#fir" transform="translate(164 186) scale(.63)"/>
         <use href="#fir" transform="translate(267 183) scale(.74)"/>
         <use href="#fir" transform="translate(328 190) scale(.99)"/>
       </g>
-      <g fill="#285442">
+      <g fill="#213F35">
         <use href="#fir" transform="translate(119 207) scale(1.24)"/>
         <use href="#fir" transform="translate(317 207) scale(1.15)"/>
         <use href="#fir" transform="translate(352 209) scale(.79)"/>
@@ -137,7 +145,7 @@
     </g>
     <path d="M79 204h289" stroke="#513728" stroke-width="9"/>
     <path d="M79 201h289" stroke="#B78257" stroke-width="5"/>
-    <path d="M29 257h379v20q0 16-16 16H44q-15 0-15-15Z" fill="#BC8A61"/>
+    <path d="M29 257h379v20q0 16-16 16H44q-15 0-15-15Z" fill="#8A5D44"/>
     <g class="plant">
       <path d="M62 229q1-24 0-64m0 49q-8-25-25-34m26 31q6-22 23-32" stroke="#3C6446" stroke-width="3"/>
       <path d="M62 181q-16-8-7-24 14 7 7 24Zm-12 14q-15-1-18-15 14-5 18 15Zm23 0q1-15 17-17 3 15-17 17Zm-13 17q-17 2-24-10 13-8 24 10Zm7 2q7-15 19-11-1 12-19 11Z" fill="#60995C"/>
@@ -212,7 +220,7 @@
     <path d="M358 232h7c13 0 13 18 0 18h-7" stroke="#B9863D" stroke-width="5"/>
     <path d="M330 227h30v25q0 11-11 11h-8q-11 0-11-11Z" fill="#FFD069" stroke="#3F2D23" stroke-width="2.5"/>
     <path d="M345 252v-14m-6 9 6-10 6 10m-10 3h8" stroke="#93603D" stroke-width="1.7"/>
-    <g stroke="#A0442A" stroke-width="2" opacity=".7">
+    <g stroke="#F8AF80" stroke-width="2" opacity=".7">
       <path class="steam" d="M339 218c-8-8 6-11 0-20"/><path class="steam steam-two" d="M351 218c-8-8 6-11 0-20"/>
     </g>
     <path d="m119 195 113 0a7 7 0 0 1 7 6l12 57H127l-15-54a7 7 0 0 1 7-9Z" fill="#31534D" stroke="#3F2D23" stroke-width="3"/>
@@ -220,22 +228,40 @@
     <path class="screen-code" d="m156 219-10 9 14 9m41-18 14 9-10 9m-21-23-6 27" stroke="#8BFFE0" stroke-width="3"/>
     <path d="M122 258h139v4q0 5-5 5H128q-6 0-6-6Z" fill="#709A84" stroke="#3F2D23" stroke-width="2.5"/>
 
+    <g class="cabin-charm" aria-hidden="true">
+      <path d="m108 139-5 5 5 5m6-10 5 5-5 5" stroke="#D8EBCB" stroke-width="1.6"/>
+      <path d="M368 107v9m-4.5-4.5h9" stroke="#FFE2A0" stroke-width="1.7"/>
+      <path d="M381 130v6m-3-3h6" stroke="#FFE2A0" stroke-width="1.3"/>
+    </g>
+    <path class="cabin-note" d="M380 169v-16l13-4v16m-13-8 13-4m-13 16c-6-3-10 3-6 4 3 1 6-1 6-4Zm13-4c-6-3-10 3-6 4 3 1 6-1 6-4Z" stroke="#B9D8A6" stroke-width="1.9"/>
+    <path class="cabin-charm" d="M137 169q-6-6-10-2-4 5 10 13 14-8 10-13-4-4-10 2Z" fill="#EA9D83" opacity=".85"/>
+    <g transform="translate(297 25)">
+      <rect x="1" y="3" width="108" height="44" rx="10" fill="#382C22" opacity=".32"/>
+      <rect width="108" height="44" rx="10" fill="#233B31" stroke="#9D8061" stroke-width="1.3"/>
+      <g transform="translate(9 15)" fill="#A7DEAF">
+        <rect class="music-bar" width="3" height="13" rx="1.4"/>
+        <rect class="music-bar" x="5" y="-4" width="3" height="17" rx="1.4"/>
+        <rect class="music-bar" x="10" y="3" width="3" height="10" rx="1.4"/>
+      </g>
+      <text x="29" y="19" fill="#FFF0D0" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700">Passionfruit</text>
+      <text x="29" y="32" fill="#B4D3B9" font-family="system-ui, sans-serif" font-size="9">Drake</text>
+    </g>
   </g></g>
     <g transform="translate(75.3 493) scale(1.35)">
-      <rect width="244" height="32" rx="16" fill="#E8E8C9"/>
-      <circle class="status-ring" cx="17" cy="16" r="4" stroke="#38715A" opacity="0"/>
-      <circle cx="17" cy="16" r="4" fill="#38715A"/>
-      <g font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="12" fill="#34644A">
+      <rect width="244" height="32" rx="16" fill="#304A39"/>
+      <circle class="status-ring" cx="17" cy="16" r="4" stroke="#9DDCBD" opacity="0"/>
+      <circle cx="17" cy="16" r="4" fill="#9DDCBD"/>
+      <g font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="12" fill="#B9D8A6">
         <text class="status" x="31" y="21">cooking up cool things</text>
         <text class="status status-two" x="31" y="21" opacity="0">stay curious. stay wild.</text>
         <text class="status status-three" x="31" y="21" opacity="0">100% cat-titude</text>
       </g>
     </g>
-    <g text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="20" letter-spacing="2" fill="#5F624B">
+    <g text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="20" letter-spacing="2" fill="#CBD8B7">
       <text x="240" y="564">WEB · AI · DESIGN</text>
       <text x="240" y="591">AUTOMATION</text>
     </g>
 
   </g>
-  <rect x="1" y="1" width="478" height="608" rx="23" stroke="#CEB894" stroke-width="2"/>
+  <rect x="1" y="1" width="478" height="608" rx="23" stroke="#677052" stroke-width="2"/>
 </svg>

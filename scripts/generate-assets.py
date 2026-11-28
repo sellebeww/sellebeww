@@ -200,6 +200,17 @@ CABIN_MOTION = """
 """
 
 
+MUSIC_MOTION = """
+    .cabin-note { animation: note-drift 4s ease-in-out infinite; }
+    .cabin-charm { animation: note-drift 4.6s -1.9s ease-in-out infinite; }
+    .music-bar { transform-box: fill-box; transform-origin: bottom; animation: music-beat .9s ease-in-out infinite alternate; }
+    .music-bar:nth-child(2) { animation-delay: -.45s; }
+    .music-bar:nth-child(3) { animation-delay: -.7s; }
+    @keyframes note-drift { 0%, 100% { transform: translateY(1px); opacity: .58; } 50% { transform: translateY(-5px); opacity: 1; } }
+    @keyframes music-beat { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+"""
+
+
 def scene(p):
     return f'''
   <g stroke-linecap="round" stroke-linejoin="round">
@@ -275,6 +286,24 @@ def scene(p):
     <path class="screen-code" d="m156 219-10 9 14 9m41-18 14 9-10 9m-21-23-6 27" stroke="#8BFFE0" stroke-width="3"/>
     <path d="M122 258h139v4q0 5-5 5H128q-6 0-6-6Z" fill="#709A84" stroke="{OUTLINE}" stroke-width="2.5"/>
 
+    <g class="cabin-charm" aria-hidden="true">
+      <path d="m108 139-5 5 5 5m6-10 5 5-5 5" stroke="#D8EBCB" stroke-width="1.6"/>
+      <path d="M368 107v9m-4.5-4.5h9" stroke="#FFE2A0" stroke-width="1.7"/>
+      <path d="M381 130v6m-3-3h6" stroke="#FFE2A0" stroke-width="1.3"/>
+    </g>
+    <path class="cabin-note" d="M380 169v-16l13-4v16m-13-8 13-4m-13 16c-6-3-10 3-6 4 3 1 6-1 6-4Zm13-4c-6-3-10 3-6 4 3 1 6-1 6-4Z" stroke="{p['accent']}" stroke-width="1.9"/>
+    <path class="cabin-charm" d="M137 169q-6-6-10-2-4 5 10 13 14-8 10-13-4-4-10 2Z" fill="#EA9D83" opacity=".85"/>
+    <g transform="translate(297 25)">
+      <rect x="1" y="3" width="108" height="44" rx="10" fill="#382C22" opacity=".32"/>
+      <rect width="108" height="44" rx="10" fill="#233B31" stroke="#9D8061" stroke-width="1.3"/>
+      <g transform="translate(9 15)" fill="#A7DEAF">
+        <rect class="music-bar" width="3" height="13" rx="1.4"/>
+        <rect class="music-bar" x="5" y="-4" width="3" height="17" rx="1.4"/>
+        <rect class="music-bar" x="10" y="3" width="3" height="10" rx="1.4"/>
+      </g>
+      <text x="29" y="19" fill="#FFF0D0" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700">Passionfruit</text>
+      <text x="29" y="32" fill="#B4D3B9" font-family="system-ui, sans-serif" font-size="9">Drake</text>
+    </g>
   </g>'''
 
 
@@ -282,8 +311,8 @@ def banner(theme, mobile=False):
     p = PALETTES[theme]
     width, height = (480, 610) if mobile else (960, 380)
     output = svg_open(width, height, "Small paws. Big ideas.",
-                      "A golden lion codes at a wooden desk in a forest cabin. Through the window, daylight gives way to sunset, starlight and sunrise.")
-    output += motion_style(CHARACTER_MOTION + SCENE_MOTION + CABIN_MOTION)
+                      "A golden lion codes at a wooden desk in a forest cabin. A music display shows Passionfruit by Drake, and daylight fades into starlight through the window.")
+    output += motion_style(CHARACTER_MOTION + SCENE_MOTION + CABIN_MOTION + MUSIC_MOTION)
     output += f'''
   <defs>
     {character_defs()}
@@ -336,7 +365,7 @@ def banner(theme, mobile=False):
   <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="23" stroke="{p['border']}" stroke-width="2"/>
 </svg>'''
     suffix = ("-mobile" if mobile else "") + ("-dark" if theme == "dark" else "")
-    write_svg(f"tiger-forest-cabin-pine{suffix}.svg", output)
+    write_svg(f"tiger-forest-cabin-music{suffix}.svg", output)
 
 
 def stack_icon(name):

@@ -1,8 +1,8 @@
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/tiger-forest-cabin-pine-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="./assets/tiger-forest-cabin-pine-mobile.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/tiger-forest-cabin-pine-dark.svg">
-  <img src="./assets/tiger-forest-cabin-pine.svg" width="100%" alt="Small paws. Big ideas. A golden lion codes at a wooden desk in a forest cabin as daylight fades into a starry night and returns to sunrise.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/tiger-forest-cabin-music-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="./assets/tiger-forest-cabin-music-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/tiger-forest-cabin-music-dark.svg">
+  <img src="./assets/tiger-forest-cabin-music.svg" width="100%" alt="Small paws. Big ideas. A golden lion codes at a wooden desk in a forest cabin while listening to Passionfruit by Drake as daylight fades into a starry night.">
 </picture>
 
 <p align="center">
