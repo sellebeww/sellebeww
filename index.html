@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181527">
+  <meta name="description" content="Dino Offline is a colorful endless runner by Vassel Goleyu. Jump through a tiny world that changes from sunrise to starlight.">
+  <title>Dino Offline · Vassel Goleyu</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23c9ff9a'/%3E%3Cpath d='M8 23q4 0 4-5V11q0-3 4-3h6q4 0 4 4v4q0 3-4 3h-3v5H8z' fill='%23251e37'/%3E%3Ccircle cx='17.5' cy='12' r='1.5' fill='%23c9ff9a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./dino.css">
+  <script src="./dino.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" fill="currentColor"><path d="M5 22q6-1 6-6v-4q0-4 4-4h6q4 0 4 4v3q0 3-4 3h-4v4h-3v-2q-2 3-9 3z"/><circle cx="16" cy="12" r="1.5" fill="#c9ff9a"/></svg></span>
+        <div><p class="brand-name">WEB AI DESIGN AUTOMATION</p><p class="brand-credit">An arcade game by Vassel Goleyu</p></div>
+      </div>
+      <span class="offline" id="offline-status" title="Open the local file to play without a connection">OFFLINE GAME</span>
+    </header>
+
+    <section class="cabinet" aria-label="Dino Offline game">
+      <div class="stage" id="stage" aria-describedby="instructions">
+        <canvas id="world" aria-hidden="true"></canvas>
+        <div class="hud">
+          <div class="phase" title="Time of day">
+            <svg id="phase-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="phase-path" d="M2 18h20M7 15a5 5 0 0 1 10 0M12 3v3M4.5 7.5l2 2m13-2-2 2"/></svg>
+            <span id="phase">Morning</span>
+          </div>
+          <div class="scores">
+            <div><span>SCORE</span><strong id="score">0000</strong></div>
+            <div><span>BEST</span><strong id="best">0000</strong></div>
+          </div>
+        </div>
+        <div class="intro" id="intro">
+          <h1>Dino<br><em>Offline<span>.</span></em></h1>
+          <p id="message">A little dino. A whole day to run.</p>
+          <button class="play" id="play" type="button"><span aria-hidden="true">▶</span> <span id="play-text">Play now</span></button>
+        </div>
+        <p class="sr-only" id="announcement" role="status"></p>
+        <button class="pause" id="pause" type="button" aria-label="Pause game" hidden>Ⅱ</button>
+      </div>
+      <footer class="controls">
+        <p id="instructions"><kbd>Space</kbd><span class="optional"> or <kbd aria-label="Up arrow">↑</kbd></span> to jump <span class="control-divider">·</span> Tap the game on mobile</p>
+        <div class="clock" role="group" aria-label="Time of day cycle">
+          <ol aria-label="Morning, daytime, afternoon, night"><li class="on"></li><li></li><li></li><li></li></ol>
+          <span>DAY CYCLE</span>
+        </div>
+      </footer>
+    </section>
+    <p class="note" id="offline-note">Play offline by opening this game from your local files.</p>
+  </main>
+</body>
+</html>
