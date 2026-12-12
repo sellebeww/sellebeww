@@ -36,6 +36,25 @@
     @keyframes status { 0%, 33% { opacity: 1; } 33.333%, 100% { opacity: 0; } }
     @keyframes underline { 0%, 100% { stroke-dashoffset: 0; } 50% { stroke-dashoffset: -90; } }
 
+    .sun { animation: sun-arc 24s linear infinite; }
+    .dusk { opacity: 0; animation: dusk 24s ease-in-out infinite; }
+    .night { opacity: 0; animation: night 24s ease-in-out infinite; }
+    .moon { animation: moon-arc 24s linear infinite; }
+    .star { transform-box: fill-box; transform-origin: center; animation: twinkle 3.4s ease-in-out infinite; }
+    .star:nth-child(2n) { animation-delay: -1.4s; }
+    .star:nth-child(3n) { animation-delay: -2.6s; }
+    @keyframes sun-arc {
+      0% { transform: translate(0, 0); opacity: 1; }
+      21% { transform: translate(130px, -45px); opacity: 1; }
+      40% { transform: translate(400px, 30px); opacity: .9; }
+      49%, 79% { transform: translate(480px, 130px); opacity: 0; }
+      80% { transform: translate(-80px, 140px); opacity: 0; }
+      100% { transform: translate(0, 0); opacity: 1; }
+    }
+    @keyframes dusk { 0%, 21%, 52%, 79%, 100% { opacity: 0; } 40% { opacity: 1; } }
+    @keyframes night { 0%, 34%, 100% { opacity: 0; } 54%, 77% { opacity: 1; } }
+    @keyframes moon-arc { 0%, 32% { transform: translate(130px, 70px); } 56% { transform: translate(0, 0); } 79% { transform: translate(-280px, -30px); } 100% { transform: translate(-440px, 40px); } }
+
     .music-note { animation: note-drift 4s ease-in-out infinite; }
     .scene-charm { animation: note-drift 4.6s -1.9s ease-in-out infinite; }
     .music-bar { transform-box: fill-box; transform-origin: bottom; animation: music-beat .9s ease-in-out infinite alternate; }
@@ -60,12 +79,44 @@
     </linearGradient>
     <linearGradient id="rainbow"><stop stop-color="#795583"/><stop offset=".43" stop-color="#B780A0"/><stop offset=".74" stop-color="#E8BA72"/><stop offset="1" stop-color="#AF5941"/></linearGradient>
     <path id="fir" d="M-3 0v-16h-23l14-20h-9l14-18h-7L0-79l14 25H7l14 18h-9l14 20H3V0Z"/>
+    <linearGradient id="mountain-sky" x2="0" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="#665079"/><stop offset="1" stop-color="#EDAB86"/></linearGradient>
+    <linearGradient id="mountain-dusk" x2="0" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="#6D4A80"/><stop offset=".65" stop-color="#E48576"/><stop offset="1" stop-color="#FFC38B"/></linearGradient>
+    <linearGradient id="mountain-night" x2="0" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="#151C3A"/><stop offset="1" stop-color="#536188"/></linearGradient>
+    <linearGradient id="mountain-mist" x2="0" y2="1"><stop stop-color="#FFE0BD" stop-opacity=".5"/><stop offset="1" stop-color="#E0A6B3" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mountain-shadow" x2="0" y2="1"><stop stop-color="#252445" stop-opacity=".52"/><stop offset="1" stop-color="#17203D" stop-opacity=".8"/></linearGradient>
+    <radialGradient id="sun-halo"><stop stop-color="#FFE0A0" stop-opacity=".58"/><stop offset="1" stop-color="#FFE0A0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="scrim" ><stop stop-color="#272333" stop-opacity=".82"/><stop offset=".55" stop-color="#272333" stop-opacity=".5"/><stop offset="1" stop-color="#272333" stop-opacity="0"/></linearGradient>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r=".8" fill="#9B809B" opacity=".45"/></pattern>
     <clipPath id="card"><rect width="960" height="380" rx="24"/></clipPath>
     <clipPath id="screen-clip"><path d="m119 195 113 0a7 7 0 0 1 7 6l12 57H127l-15-54a7 7 0 0 1 7-9Z"/></clipPath>
   </defs>
   <g clip-path="url(#card)">
     <rect width="960" height="380" fill="#272333"/>
+
+    <rect width="960" height="380" fill="url(#mountain-sky)"/>
+    <rect class="dusk" width="960" height="380" fill="url(#mountain-dusk)"/>
+    <rect class="night" width="960" height="380" fill="url(#mountain-night)"/>
+    <g class="sun">
+      <circle cx="300" cy="105" r="70" fill="url(#sun-halo)"/>
+      <circle cx="300" cy="105" r="21" fill="#FFE5AA"/>
+    </g>
+    <g class="night" fill="#FFF2CF">
+      <circle class="star" cx="560" cy="50" r="1.4"/><circle class="star" cx="640" cy="112" r="1.2"/><circle class="star" cx="760" cy="38" r="1.5"/><circle class="star" cx="840" cy="120" r="1.3"/><circle class="star" cx="910" cy="62" r="1.4"/><circle class="star" cx="400" cy="40" r="1.2"/><circle class="star" cx="470" cy="96" r="1.2"/><circle class="star" cx="330" cy="140" r="1.2"/>
+      <g class="moon">
+        <circle cx="700" cy="80" r="42" fill="url(#sun-halo)" opacity=".46"/>
+        <path transform="translate(376 -14)" d="M320 77a17 17 0 1 0 20 22 16 16 0 0 1-20-22Z"/>
+      </g>
+    </g>
+    <path id="mountain-ridge" d="M0 255L0 255L110 205L210 238L350 150L460 218L560 178L700 252L790 200L880 236L960 214V380H0Z" fill="#765B7C"/>
+    <path d="M0 240q115-18 250-14c134 4 192 2 288-6 163-12 288-2 422 12V380H0Z" fill="url(#mountain-mist)"/>
+    <path d="M0 280Q240 230 480 285T960 275V380H0Z" fill="#50435F"/>
+    <g fill="#50435F"><use href="#fir" transform="translate(500 282) scale(0.7)"/><use href="#fir" transform="translate(535 284) scale(0.55)"/><use href="#fir" transform="translate(925 276) scale(0.75)"/><use href="#fir" transform="translate(952 280) scale(0.55)"/></g>
+    <path d="M0 318Q240 285 480 320T960 308V380H0Z" fill="#37324B"/>
+    <g fill="#37324B"><use href="#fir" transform="translate(25 322) scale(1.2)"/><use href="#fir" transform="translate(66 305) scale(0.74)"/><use href="#fir" transform="translate(520 318) scale(1.05)"/><use href="#fir" transform="translate(945 316) scale(1.25)"/></g>
+    <use class="night" href="#mountain-ridge" fill="url(#mountain-shadow)"/>
+    <path d="M0 330h960V380H0Z" fill="#754C42"/>
+    <path d="M0 330h960m-960 17h960m-960 17h960m-749-34v17m384-17v17m-192 17v16" stroke="#563A36" stroke-width="1.5" opacity=".65"/>
+    <rect width="560" height="380" fill="url(#scrim)"/>
     <rect width="960" height="380" fill="url(#dots)"/>
     <rect width="960" height="5" fill="url(#rainbow)"/>
 

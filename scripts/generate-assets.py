@@ -193,6 +193,62 @@ MUSIC_MOTION = """
 """
 
 
+def sky_motion(sun, moon):
+    """Day/night keyframes; sun and moon offsets are banner-relative pixels."""
+    (a, b, c, d, e), (m1, m2, m3, m4) = sun, moon
+    return f"""
+    .sun {{ animation: sun-arc 24s linear infinite; }}
+    .dusk {{ opacity: 0; animation: dusk 24s ease-in-out infinite; }}
+    .night {{ opacity: 0; animation: night 24s ease-in-out infinite; }}
+    .moon {{ animation: moon-arc 24s linear infinite; }}
+    .star {{ transform-box: fill-box; transform-origin: center; animation: twinkle 3.4s ease-in-out infinite; }}
+    .star:nth-child(2n) {{ animation-delay: -1.4s; }}
+    .star:nth-child(3n) {{ animation-delay: -2.6s; }}
+    @keyframes sun-arc {{
+      0% {{ transform: translate(0, 0); opacity: 1; }}
+      21% {{ transform: translate({a[0]}px, {a[1]}px); opacity: 1; }}
+      40% {{ transform: translate({b[0]}px, {b[1]}px); opacity: .9; }}
+      49%, 79% {{ transform: translate({c[0]}px, {c[1]}px); opacity: 0; }}
+      80% {{ transform: translate({d[0]}px, {d[1]}px); opacity: 0; }}
+      100% {{ transform: translate(0, 0); opacity: 1; }}
+    }}
+    @keyframes dusk {{ 0%, 21%, 52%, 79%, 100% {{ opacity: 0; }} 40% {{ opacity: 1; }} }}
+    @keyframes night {{ 0%, 34%, 100% {{ opacity: 0; }} 54%, 77% {{ opacity: 1; }} }}
+    @keyframes moon-arc {{ 0%, 32% {{ transform: translate({m1[0]}px, {m1[1]}px); }} 56% {{ transform: translate(0, 0); }} 79% {{ transform: translate({m3[0]}px, {m3[1]}px); }} 100% {{ transform: translate({m4[0]}px, {m4[1]}px); }} }}
+"""
+
+
+def backdrop(p, W, H, G, sun, moon, stars, ridge, firs):
+    """Full-banner mountain scene. G is the ground line; points are (x, y) pixels."""
+    pts = "".join(f"L{x} {y}" for x, y in ridge)
+    star_marks = "".join(f'<circle class="star" cx="{x}" cy="{y}" r="{r}"/>' for x, y, r in stars)
+    fir = lambda items: "".join(f'<use href="#fir" transform="translate({x} {y}) scale({k})"/>' for x, y, k in items)
+    return f'''
+    <rect width="{W}" height="{H}" fill="url(#mountain-sky)"/>
+    <rect class="dusk" width="{W}" height="{H}" fill="url(#mountain-dusk)"/>
+    <rect class="night" width="{W}" height="{H}" fill="url(#mountain-night)"/>
+    <g class="sun">
+      <circle cx="{sun[0]}" cy="{sun[1]}" r="70" fill="url(#sun-halo)"/>
+      <circle cx="{sun[0]}" cy="{sun[1]}" r="21" fill="#FFE5AA"/>
+    </g>
+    <g class="night" fill="#FFF2CF">
+      {star_marks}
+      <g class="moon">
+        <circle cx="{moon[0]}" cy="{moon[1]}" r="42" fill="url(#sun-halo)" opacity=".46"/>
+        <path transform="translate({moon[0] - 324} {moon[1] - 94})" d="M320 77a17 17 0 1 0 20 22 16 16 0 0 1-20-22Z"/>
+      </g>
+    </g>
+    <path id="mountain-ridge" d="M0 {ridge[0][1]}{pts}V{H}H0Z" fill="{p['ridge']}"/>
+    <path d="M0 {G - 90}q{W * .12:.0f}-18 {W * .26:.0f}-14c{W * .14:.0f} 4 {W * .2:.0f} 2 {W * .3:.0f}-6 {W * .17:.0f}-12 {W * .3:.0f}-2 {W * .44:.0f} 12V{H}H0Z" fill="url(#mountain-mist)"/>
+    <path d="M0 {G - 50}Q{W * .25:.0f} {G - 100} {W * .5:.0f} {G - 45}T{W} {G - 55}V{H}H0Z" fill="{p['pine']}"/>
+    <g fill="{p['pine']}">{fir(firs[0])}</g>
+    <path d="M0 {G - 12}Q{W * .25:.0f} {G - 45} {W * .5:.0f} {G - 10}T{W} {G - 22}V{H}H0Z" fill="{p['pine_near']}"/>
+    <g fill="{p['pine_near']}">{fir(firs[1])}</g>
+    <use class="night" href="#mountain-ridge" fill="url(#mountain-shadow)"/>
+    <path d="M0 {G}h{W}V{H}H0Z" fill="{p['ground']}"/>
+    <path d="M0 {G}h{W}m-{W} 17h{W}m-{W} 17h{W}m-{W * .78:.0f}-34v17m{W * .4:.0f}-17v17m-{W * .2:.0f} 17v16" stroke="#563A36" stroke-width="1.5" opacity=".65"/>'''
+
+
 def desk(p):
     return f'''
     <g class="plant">
@@ -247,24 +303,53 @@ def scene(p):
   </g>'''
 
 
+DESKTOP_SKY = {
+    "motion": (((130, -45), (400, 30), (480, 130), (-80, 140), 0), ((130, 70), 0, (-280, -30), (-440, 40))),
+    "scene": ((300, 105), (700, 80),
+              [(560, 50, 1.4), (640, 112, 1.2), (760, 38, 1.5), (840, 120, 1.3), (910, 62, 1.4), (400, 40, 1.2), (470, 96, 1.2), (330, 140, 1.2)],
+              [(0, 255), (110, 205), (210, 238), (350, 150), (460, 218), (560, 178), (700, 252), (790, 200), (880, 236), (960, 214)],
+              ([(500, 282, .7), (535, 284, .55), (925, 276, .75), (952, 280, .55)],
+               [(25, 322, 1.2), (66, 305, .74), (520, 318, 1.05), (945, 316, 1.25)])),
+}
+MOBILE_SKY = {
+    "motion": (((60, -40), (190, 40), (230, 120), (-40, 120), 0), ((70, 60), 0, (-140, -25), (-230, 40))),
+    "scene": ((90, 250), (350, 220),
+              [(60, 120, 1.3), (180, 70, 1.4), (270, 130, 1.2), (420, 90, 1.4), (400, 200, 1.2), (130, 200, 1.2)],
+              [(0, 330), (50, 290), (110, 318), (190, 240), (260, 300), (330, 265), (400, 325), (440, 290), (480, 310)],
+              ([(40, 400, .7), (68, 402, .55), (420, 396, .75), (452, 400, .55)],
+               [(20, 432, 1.1), (455, 430, 1.3)])),
+}
+
+
 def banner(theme, mobile=False):
     p = PALETTES[theme]
     width, height = (480, 610) if mobile else (960, 380)
+    G = 440 if mobile else 330
+    cfg = MOBILE_SKY if mobile else DESKTOP_SKY
     output = svg_open(width, height, "Small paws. Big ideas.",
                       "A golden lion codes at a desk while listening to Passionfruit by Drake.")
-    output += motion_style(CHARACTER_MOTION + SCENE_MOTION + MUSIC_MOTION)
+    output += motion_style(CHARACTER_MOTION + SCENE_MOTION + sky_motion(*cfg['motion']) + MUSIC_MOTION)
     output += f'''
   <defs>
     {character_defs()}
     {SHEEN}
     <linearGradient id="rainbow"><stop stop-color="#795583"/><stop offset=".43" stop-color="#B780A0"/><stop offset=".74" stop-color="#E8BA72"/><stop offset="1" stop-color="#AF5941"/></linearGradient>
     <path id="fir" d="M-3 0v-16h-23l14-20h-9l14-18h-7L0-79l14 25H7l14 18h-9l14 20H3V0Z"/>
+    <linearGradient id="mountain-sky" x2="0" y2="{G}" gradientUnits="userSpaceOnUse"><stop stop-color="{p['sky_top']}"/><stop offset="1" stop-color="{p['sky_bottom']}"/></linearGradient>
+    <linearGradient id="mountain-dusk" x2="0" y2="{G}" gradientUnits="userSpaceOnUse"><stop stop-color="#6D4A80"/><stop offset=".65" stop-color="#E48576"/><stop offset="1" stop-color="#FFC38B"/></linearGradient>
+    <linearGradient id="mountain-night" x2="0" y2="{G}" gradientUnits="userSpaceOnUse"><stop stop-color="#151C3A"/><stop offset="1" stop-color="#536188"/></linearGradient>
+    <linearGradient id="mountain-mist" x2="0" y2="1"><stop stop-color="#FFE0BD" stop-opacity=".5"/><stop offset="1" stop-color="#E0A6B3" stop-opacity="0"/></linearGradient>
+    <linearGradient id="mountain-shadow" x2="0" y2="1"><stop stop-color="#252445" stop-opacity=".52"/><stop offset="1" stop-color="#17203D" stop-opacity=".8"/></linearGradient>
+    <radialGradient id="sun-halo"><stop stop-color="#FFE0A0" stop-opacity=".58"/><stop offset="1" stop-color="#FFE0A0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="scrim" {"x2=\"0\" y2=\"1\"" if mobile else ""}><stop stop-color="{p['bg']}" stop-opacity=".82"/><stop offset=".55" stop-color="{p['bg']}" stop-opacity=".5"/><stop offset="1" stop-color="{p['bg']}" stop-opacity="0"/></linearGradient>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r=".8" fill="{p['grid']}" opacity=".45"/></pattern>
     <clipPath id="card"><rect width="{width}" height="{height}" rx="24"/></clipPath>
     <clipPath id="screen-clip"><path d="m119 195 113 0a7 7 0 0 1 7 6l12 57H127l-15-54a7 7 0 0 1 7-9Z"/></clipPath>
   </defs>
   <g clip-path="url(#card)">
     <rect width="{width}" height="{height}" fill="{p['bg']}"/>
+    {backdrop(p, width, height, G, *cfg['scene'])}
+    <rect width="{width if mobile else 560}" height="{height * .45 if mobile else height}" fill="url(#scrim)"/>
     <rect width="{width}" height="{height}" fill="url(#dots)"/>
     <rect width="{width}" height="5" fill="url(#rainbow)"/>
 '''
