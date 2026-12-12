@@ -29,6 +29,7 @@ uses the OpenAI logo. All icons are embedded locally, including the AI tools.
 - `icons/express/express-original.svg`
 - `icons/nestjs/nestjs-original.svg`
 - `icons/go/go-original-wordmark.svg`
+- `icons/elixir/elixir-original.svg`
 - `icons/dart/dart-original.svg`
 - `icons/flutter/flutter-original.svg`
 - `icons/mysql/mysql-original.svg`

@@ -1,8 +1,8 @@
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/tiger-forest-cabin-music-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="./assets/tiger-forest-cabin-music-mobile.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/tiger-forest-cabin-music-dark.svg">
-  <img src="./assets/tiger-forest-cabin-music.svg" width="100%" alt="Small paws. Big ideas. A golden lion codes at a wooden desk in a forest cabin while listening to Passionfruit by Drake as daylight fades into a starry night.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/lion-mountain-desk-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="./assets/lion-mountain-desk-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/lion-mountain-desk-dark.svg">
+  <img src="./assets/lion-mountain-desk.svg" width="100%" alt="Small paws. Big ideas. A golden lion codes on a deck overlooking the mountains while listening to Passionfruit by Drake as the sky fades into starlight.">
 </picture>
 
 <p align="center">
@@ -81,6 +81,7 @@ I like connecting the dots between how things work and how they feel to use.
   <a href="https://expressjs.com/"><img src="./assets/badge-express.svg" alt="Express" width="99" height="44"></a>
   <a href="https://nestjs.com/"><img src="./assets/badge-nestjs.svg" alt="NestJS" width="93" height="44"></a>
   <a href="https://go.dev/"><img src="./assets/badge-go.svg" alt="Go" width="67" height="44"></a>
+  <a href="https://elixir-lang.org/"><img src="./assets/badge-elixir.svg" alt="Elixir" width="79" height="44"></a>
 </p>
 
 #### 04 · Mobile
