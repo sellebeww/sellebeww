@@ -2,7 +2,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/lion-mountain-desk-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="./assets/lion-mountain-desk-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/lion-mountain-desk-dark.svg">
-  <img src="./assets/lion-mountain-desk.svg" width="100%" alt="Small paws. Big ideas. A golden lion codes on a deck overlooking the mountains while listening to Passionfruit by Drake as the sky fades into starlight.">
+  <img src="./assets/lion-mountain-desk.svg" width="100%" alt="Small paws. Big ideas. A golden lion codes at a desk while listening to Passionfruit by Drake.">
 </picture>
 
 <p align="center">

@@ -30,7 +30,6 @@ PALETTES = {
     },
 }
 OUTLINE = "#3F2D23"
-SCENE_SIZE = 397
 SHEEN = '''<linearGradient id="sheen">
       <stop stop-color="#FFFFFF" stop-opacity="0"/>
       <stop offset=".5" stop-color="#FFFFFF"/>
@@ -183,28 +182,6 @@ def status_pill(p, x, y, scale=1):
     </g>'''
 
 
-SKY_MOTION = """
-    .sun { animation: sun-arc 24s linear infinite; }
-    .dusk { opacity: 0; animation: dusk 24s ease-in-out infinite; }
-    .night { opacity: 0; animation: night 24s ease-in-out infinite; }
-    .moon { animation: moon-arc 24s linear infinite; }
-    .star { transform-box: fill-box; transform-origin: center; animation: twinkle 3.4s ease-in-out infinite; }
-    .star:nth-child(2n) { animation-delay: -1.4s; }
-    .star:nth-child(3n) { animation-delay: -2.6s; }
-    @keyframes sun-arc {
-      0% { transform: translate(0, 0); opacity: 1; }
-      21% { transform: translate(62px, -39px); opacity: 1; }
-      40% { transform: translate(202px, 36px); opacity: .9; }
-      49%, 79% { transform: translate(224px, 98px); opacity: 0; }
-      80% { transform: translate(-35px, 104px); opacity: 0; }
-      100% { transform: translate(0, 0); opacity: 1; }
-    }
-    @keyframes dusk { 0%, 21%, 52%, 79%, 100% { opacity: 0; } 40% { opacity: 1; } }
-    @keyframes night { 0%, 34%, 100% { opacity: 0; } 54%, 77% { opacity: 1; } }
-    @keyframes moon-arc { 0%, 32% { transform: translate(59px, 65px); } 56% { transform: translate(0, 0); } 79% { transform: translate(-132px, -25px); } 100% { transform: translate(-211px, 46px); } }
-"""
-
-
 MUSIC_MOTION = """
     .music-note { animation: note-drift 4s ease-in-out infinite; }
     .scene-charm { animation: note-drift 4.6s -1.9s ease-in-out infinite; }
@@ -216,53 +193,6 @@ MUSIC_MOTION = """
 """
 
 
-def mountain_backdrop(p):
-    return f'''
-      <rect x="20" y="13" width="{SCENE_SIZE}" height="{SCENE_SIZE}" fill="url(#mountain-sky)"/>
-      <rect class="dusk" x="20" y="13" width="{SCENE_SIZE}" height="{SCENE_SIZE}" fill="url(#mountain-dusk)"/>
-      <rect class="night" x="20" y="13" width="{SCENE_SIZE}" height="{SCENE_SIZE}" fill="url(#mountain-night)"/>
-      <g class="sun">
-        <circle cx="86" cy="100" r="66" fill="url(#sun-halo)"/>
-        <circle cx="86" cy="100" r="20" fill="#FFE5AA"/>
-      </g>
-      <g class="night" fill="#FFF2CF">
-        <circle class="star" cx="54" cy="62" r="1.3"/>
-        <path class="star" d="M118 45v8m-4-4h8" stroke="#FFF2CF"/>
-        <circle class="star" cx="144" cy="86" r="1.2"/>
-        <circle class="star" cx="181" cy="36" r="1.5"/>
-        <circle class="star" cx="216" cy="64" r="1.2"/>
-        <path class="star" d="M257 91v10m-5-5h10" stroke="#FFF2CF"/>
-        <circle class="star" cx="276" cy="38" r="1.3"/>
-        <circle class="star" cx="391" cy="97" r="1.4"/>
-        <g class="moon">
-          <circle cx="324" cy="94" r="39" fill="url(#sun-halo)" opacity=".46"/>
-          <path d="M320 77a17 17 0 1 0 20 22 16 16 0 0 1-20-22Z"/>
-        </g>
-      </g>
-      <use href="#mountain-ridge" fill="{p['ridge']}"/>
-      <path d="m164 123 27-28 27 24-17-2-10 9-9-9Z" fill="#FFE0C9" opacity=".58"/>
-      <path d="M20 215q44-16 99-11c54 5 79 2 115-7 66-17 119-4 183 27v133H20Z" fill="url(#mountain-mist)"/>
-      <path d="M20 261q58-35 112-16c62 22 92 39 148 19 47-17 83-40 137-24v125H20Z" fill="{p['pine']}"/>
-      <g fill="{p['pine']}">
-        <use href="#fir" transform="translate(91 255) scale(.64)"/>
-        <use href="#fir" transform="translate(114 256) scale(.5)"/>
-        <use href="#fir" transform="translate(369 249) scale(.75)"/>
-        <use href="#fir" transform="translate(402 253) scale(.53)"/>
-      </g>
-      <path d="M20 300q71-34 146 8c52 29 112 31 160-3 38-27 68-39 91-34v94H20Z" fill="{p['pine_near']}"/>
-      <g fill="{p['pine_near']}">
-        <use href="#fir" transform="translate(31 316) scale(1.25)"/>
-        <use href="#fir" transform="translate(66 298) scale(.74)"/>
-        <use href="#fir" transform="translate(394 300) scale(1.15)"/>
-        <use href="#fir" transform="translate(420 302) scale(1.43)"/>
-      </g>
-      <use class="night" href="#mountain-ridge" fill="url(#mountain-shadow)"/>
-      <path d="M20 361h{SCENE_SIZE}v49H20Z" fill="{p['ground']}"/>
-      <path d="M20 361h{SCENE_SIZE}m-{SCENE_SIZE} 17h{SCENE_SIZE}m-{SCENE_SIZE} 18h{SCENE_SIZE}m-311-18v18m196-18v18m-99 0v14" stroke="#563A36" stroke-width="1.5" opacity=".65"/>
-      <path d="M33 370h44m245 15h46m-328 17h52m183-31h57" stroke="#FFD3AD" opacity=".34"/>
-      <ellipse cx="227" cy="389" rx="150" ry="13" fill="#3D2731" opacity=".22"/>'''
-
-
 def desk(p):
     return f'''
     <g class="plant">
@@ -272,7 +202,6 @@ def desk(p):
     <path d="m43 223 6 29q2 8 9 8h13q8 0 10-8l6-29Z" fill="#BC694A" stroke="{OUTLINE}" stroke-width="2.5"/>
     <path d="M51 234h27m-25 10h22" stroke="#E6966C" stroke-width="3"/>
     <rect x="40" y="219" width="50" height="10" rx="4" fill="#DF8E64" stroke="{OUTLINE}" stroke-width="2"/>
-    <ellipse class="night" cx="237" cy="248" rx="112" ry="47" fill="url(#sun-halo)"/>
     {lion()}
     <path d="M107 276v17m244-17v17" stroke="#70482F" stroke-width="8"/>
     <rect x="86" y="263" width="288" height="13" rx="6.5" fill="#D79D65" stroke="{OUTLINE}" stroke-width="2.5"/>
@@ -292,24 +221,19 @@ def desk(p):
     <path d="M122 258h139v4q0 5-5 5H128q-6 0-6-6Z" fill="#709A84" stroke="{OUTLINE}" stroke-width="2.5"/>
 
     <g class="scene-charm" aria-hidden="true">
-      <path d="m108 139-5 5 5 5m6-10 5 5-5 5" stroke="#D8EBCB" stroke-width="1.6"/>
-      <path d="M368 107v9m-4.5-4.5h9" stroke="#FFE2A0" stroke-width="1.7"/>
-      <path d="M381 130v6m-3-3h6" stroke="#FFE2A0" stroke-width="1.3"/>
+      <path d="m108 139-5 5 5 5m6-10 5 5-5 5" stroke="{p['accent']}" stroke-width="1.6"/>
+      <path d="M368 107v9m-4.5-4.5h9" stroke="{p['accent']}" stroke-width="1.7"/>
+      <path d="M381 130v6m-3-3h6" stroke="{p['accent']}" stroke-width="1.3"/>
     </g>
-    <path class="music-note" d="M380 169v-16l13-4v16m-13-8 13-4m-13 16c-6-3-10 3-6 4 3 1 6-1 6-4Zm13-4c-6-3-10 3-6 4 3 1 6-1 6-4Z" stroke="#FFE2A0" stroke-width="1.9"/>
+    <path class="music-note" d="M380 169v-16l13-4v16m-13-8 13-4m-13 16c-6-3-10 3-6 4 3 1 6-1 6-4Zm13-4c-6-3-10 3-6 4 3 1 6-1 6-4Z" stroke="{p['accent']}" stroke-width="1.9"/>
     <path class="scene-charm" d="M137 169q-6-6-10-2-4 5 10 13 14-8 10-13-4-4-10 2Z" fill="#EA9D83" opacity=".85"/>'''
 
 
 def scene(p):
     return f'''
   <g stroke-linecap="round" stroke-linejoin="round">
-    <rect x="20" y="17" width="{SCENE_SIZE}" height="{SCENE_SIZE}" fill="#382C36" opacity=".19"/>
-    <g clip-path="url(#scene-clip)">
-      {mountain_backdrop(p)}
-      <g transform="translate(0 99)">{desk(p)}</g>
-    </g>
-    <rect x="20" y="13" width="{SCENE_SIZE}" height="{SCENE_SIZE}" stroke="{p['border']}" stroke-opacity=".6"/>
-    <g transform="translate(297 25)">
+    {desk(p)}
+    <g transform="translate(290 6)">
       <rect x="1" y="3" width="108" height="44" rx="10" fill="#382C22" opacity=".32"/>
       <rect width="108" height="44" rx="10" fill="#382B43" stroke="#C49AA2" stroke-width="1.3"/>
       <g transform="translate(9 15)" fill="#FFD19E">
@@ -325,23 +249,15 @@ def scene(p):
 
 def banner(theme, mobile=False):
     p = PALETTES[theme]
-    width, height = (480, 724) if mobile else (960, 458)
+    width, height = (480, 610) if mobile else (960, 380)
     output = svg_open(width, height, "Small paws. Big ideas.",
-                      "A golden lion codes on a deck overlooking the mountains as the sky fades into starlight. The music display shows Passionfruit by Drake.")
-    output += motion_style(CHARACTER_MOTION + SCENE_MOTION + SKY_MOTION + MUSIC_MOTION)
+                      "A golden lion codes at a desk while listening to Passionfruit by Drake.")
+    output += motion_style(CHARACTER_MOTION + SCENE_MOTION + MUSIC_MOTION)
     output += f'''
   <defs>
     {character_defs()}
     {SHEEN}
     <linearGradient id="rainbow"><stop stop-color="#795583"/><stop offset=".43" stop-color="#B780A0"/><stop offset=".74" stop-color="#E8BA72"/><stop offset="1" stop-color="#AF5941"/></linearGradient>
-    <linearGradient id="mountain-sky" x2="0" y2="250" gradientUnits="userSpaceOnUse"><stop stop-color="{p['sky_top']}"/><stop offset="1" stop-color="{p['sky_bottom']}"/></linearGradient>
-    <linearGradient id="mountain-dusk" x2="0" y2="250" gradientUnits="userSpaceOnUse"><stop stop-color="#6D4A80"/><stop offset=".65" stop-color="#E48576"/><stop offset="1" stop-color="#FFC38B"/></linearGradient>
-    <linearGradient id="mountain-night" x2="0" y2="306" gradientUnits="userSpaceOnUse"><stop stop-color="#151C3A"/><stop offset="1" stop-color="#536188"/></linearGradient>
-    <linearGradient id="mountain-mist" x2="0" y2="1"><stop stop-color="#FFE0BD" stop-opacity=".5"/><stop offset="1" stop-color="#E0A6B3" stop-opacity="0"/></linearGradient>
-    <linearGradient id="mountain-shadow" x2="0" y2="1"><stop stop-color="#252445" stop-opacity=".52"/><stop offset="1" stop-color="#17203D" stop-opacity=".8"/></linearGradient>
-    <radialGradient id="sun-halo"><stop stop-color="#FFE0A0" stop-opacity=".58"/><stop offset="1" stop-color="#FFE0A0" stop-opacity="0"/></radialGradient>
-    <clipPath id="scene-clip"><rect x="20" y="13" width="{SCENE_SIZE}" height="{SCENE_SIZE}"/></clipPath>
-    <path id="mountain-ridge" d="M20 190 90 133l42 24 59-62 59 53 23-20 77 58 33-31 34 23V361H20Z"/>
     <path id="fir" d="M-3 0v-16h-23l14-20h-9l14-18h-7L0-79l14 25H7l14 18h-9l14 20H3V0Z"/>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r=".8" fill="{p['grid']}" opacity=".45"/></pattern>
     <clipPath id="card"><rect width="{width}" height="{height}" rx="24"/></clipPath>
@@ -360,24 +276,24 @@ def banner(theme, mobile=False):
       <text x="32" y="165"><tspan fill="{p['accent']}">Big </tspan><tspan fill="{p['pink']}">ideas.</tspan></text>
     </g>
     <path class="accent-stroke" d="M34 178q100-5 251 0" stroke="url(#rainbow)" stroke-width="4" stroke-linecap="round" stroke-dasharray="55 18 9 18"/>
-    <g transform="translate(25 182)">{scene(p)}</g>
-    {status_pill(p, 75.3, 614, scale=1.35)}
+    <g transform="translate(28 134)">{scene(p)}</g>
+    {status_pill(p, 75.3, 493, scale=1.35)}
     <g text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="20" letter-spacing="2" fill="{p['muted']}">
-      <text x="240" y="685">WEB · AI · DESIGN</text>
-      <text x="240" y="709">AUTOMATION</text>
+      <text x="240" y="564">WEB · AI · DESIGN</text>
+      <text x="240" y="591">AUTOMATION</text>
     </g>
 '''
     else:
         output += f'''
-    <text x="46" y="76" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="{p['muted']}">sellebeww / lion.exe</text>
+    <text x="46" y="52" font-family="ui-monospace, Consolas, monospace" font-size="14" fill="{p['muted']}">sellebeww / lion.exe</text>
     <g font-family="'Trebuchet MS', Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-2">
-      <text x="46" y="170" fill="{p['ink']}">Small paws.</text>
-      <text x="46" y="238"><tspan fill="{p['accent']}">Big </tspan><tspan fill="{p['pink']}">ideas.</tspan></text>
+      <text x="46" y="144" fill="{p['ink']}">Small paws.</text>
+      <text x="46" y="212"><tspan fill="{p['accent']}">Big </tspan><tspan fill="{p['pink']}">ideas.</tspan></text>
     </g>
-    <path class="accent-stroke" d="M48 252q140-5 310 0" stroke="url(#rainbow)" stroke-width="4" stroke-linecap="round" stroke-dasharray="55 18 9 18"/>
-    {status_pill(p, 46, 279)}
-    <text x="46" y="383" font-family="ui-monospace, Consolas, monospace" font-size="12" letter-spacing="1.5" fill="{p['muted']}">WEB · AI · DESIGN · AUTOMATION</text>
-    <g transform="translate(494 18)">{scene(p)}</g>
+    <path class="accent-stroke" d="M48 226q140-5 310 0" stroke="url(#rainbow)" stroke-width="4" stroke-linecap="round" stroke-dasharray="55 18 9 18"/>
+    {status_pill(p, 46, 251)}
+    <text x="46" y="337" font-family="ui-monospace, Consolas, monospace" font-size="12" letter-spacing="1.5" fill="{p['muted']}">WEB · AI · DESIGN · AUTOMATION</text>
+    <g transform="translate(520 74)">{scene(p)}</g>
 '''
     output += f'''
   </g>
