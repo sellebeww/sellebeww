@@ -218,7 +218,7 @@ def sky_motion(sun, moon):
 """
 
 
-def backdrop(p, W, H, G, sun, moon, stars, ridge, firs):
+def backdrop(p, W, H, G, rail, sun, moon, stars, ridge, firs):
     """Full-banner mountain scene. G is the ground line; points are (x, y) pixels."""
     pts = "".join(f"L{x} {y}" for x, y in ridge)
     star_marks = "".join(f'<circle class="star" cx="{x}" cy="{y}" r="{r}"/>' for x, y, r in stars)
@@ -246,11 +246,20 @@ def backdrop(p, W, H, G, sun, moon, stars, ridge, firs):
     <g fill="{p['pine_near']}">{fir(firs[1])}</g>
     <use class="night" href="#mountain-ridge" fill="url(#mountain-shadow)"/>
     <path d="M0 {G}h{W}V{H}H0Z" fill="{p['ground']}"/>
-    <path d="M0 {G}h{W}m-{W} 17h{W}m-{W} 17h{W}m-{W * .78:.0f}-34v17m{W * .4:.0f}-17v17m-{W * .2:.0f} 17v16" stroke="#563A36" stroke-width="1.5" opacity=".65"/>'''
+    <path d="M0 {G}h{W}m-{W} 17h{W}m-{W} 17h{W}m-{W * .78:.0f}-34v17m{W * .4:.0f}-17v17m-{W * .2:.0f} 17v16" stroke="#563A36" stroke-width="1.5" opacity=".65"/>
+    <g stroke="{OUTLINE}" stroke-width="1.5" fill="#8A5B3C">
+      {"".join(f'<rect x="{x - 4}" y="{G - 38}" width="8" height="38" rx="2"/>' for x in range(rail, W + 1, 64))}
+      <rect x="{rail}" y="{G - 36}" width="{W - rail}" height="7" rx="3" fill="#B07A4F"/>
+      <rect x="{rail}" y="{G - 18}" width="{W - rail}" height="4" rx="2"/>
+    </g>
+    <rect y="{G}" width="{W}" height="5" fill="#3D2731" opacity=".28"/>'''
 
 
 def desk(p):
     return f'''
+    <ellipse cx="230" cy="294" rx="172" ry="9" fill="#2B1A24" opacity=".35"/>
+    <ellipse cx="64" cy="261" rx="32" ry="5" fill="#2B1A24" opacity=".3"/>
+    <ellipse class="night" cx="237" cy="190" rx="140" ry="105" fill="url(#sun-halo)"/>
     <g class="plant">
       <path d="M62 229q1-24 0-64m0 49q-8-25-25-34m26 31q6-22 23-32" stroke="#3C6446" stroke-width="3"/>
       <path d="M62 181q-16-8-7-24 14 7 7 24Zm-12 14q-15-1-18-15 14-5 18 15Zm23 0q1-15 17-17 3 15-17 17Zm-13 17q-17 2-24-10 13-8 24 10Zm7 2q7-15 19-11-1 12-19 11Z" fill="#60995C"/>
@@ -304,6 +313,7 @@ def scene(p):
 
 
 DESKTOP_SKY = {
+    "rail": 480,
     "motion": (((130, -45), (400, 30), (480, 130), (-80, 140), 0), ((130, 70), 0, (-280, -30), (-440, 40))),
     "scene": ((300, 105), (700, 80),
               [(560, 50, 1.4), (640, 112, 1.2), (760, 38, 1.5), (840, 120, 1.3), (910, 62, 1.4), (400, 40, 1.2), (470, 96, 1.2), (330, 140, 1.2)],
@@ -312,19 +322,20 @@ DESKTOP_SKY = {
                [(25, 322, 1.2), (66, 305, .74), (520, 318, 1.05), (945, 316, 1.25)])),
 }
 MOBILE_SKY = {
+    "rail": 0,
     "motion": (((60, -40), (190, 40), (230, 120), (-40, 120), 0), ((70, 60), 0, (-140, -25), (-230, 40))),
     "scene": ((90, 250), (350, 220),
               [(60, 120, 1.3), (180, 70, 1.4), (270, 130, 1.2), (420, 90, 1.4), (400, 200, 1.2), (130, 200, 1.2)],
               [(0, 330), (50, 290), (110, 318), (190, 240), (260, 300), (330, 265), (400, 325), (440, 290), (480, 310)],
-              ([(40, 400, .7), (68, 402, .55), (420, 396, .75), (452, 400, .55)],
-               [(20, 432, 1.1), (455, 430, 1.3)])),
+              ([(40, 366, .7), (68, 368, .55), (420, 362, .75), (452, 366, .55)],
+               [(20, 392, 1.1), (455, 390, 1.3)])),
 }
 
 
 def banner(theme, mobile=False):
     p = PALETTES[theme]
     width, height = (480, 610) if mobile else (960, 380)
-    G = 440 if mobile else 330
+    G = 398 if mobile else 330
     cfg = MOBILE_SKY if mobile else DESKTOP_SKY
     output = svg_open(width, height, "Small paws. Big ideas.",
                       "A golden lion codes at a desk while listening to Passionfruit by Drake.")
@@ -348,7 +359,7 @@ def banner(theme, mobile=False):
   </defs>
   <g clip-path="url(#card)">
     <rect width="{width}" height="{height}" fill="{p['bg']}"/>
-    {backdrop(p, width, height, G, *cfg['scene'])}
+    {backdrop(p, width, height, G, cfg['rail'], *cfg['scene'])}
     <rect width="{width if mobile else 560}" height="{height * .45 if mobile else height}" fill="url(#scrim)"/>
     <rect width="{width}" height="{height}" fill="url(#dots)"/>
     <rect width="{width}" height="5" fill="url(#rainbow)"/>
@@ -361,9 +372,9 @@ def banner(theme, mobile=False):
       <text x="32" y="165"><tspan fill="{p['accent']}">Big </tspan><tspan fill="{p['pink']}">ideas.</tspan></text>
     </g>
     <path class="accent-stroke" d="M34 178q100-5 251 0" stroke="url(#rainbow)" stroke-width="4" stroke-linecap="round" stroke-dasharray="55 18 9 18"/>
-    <g transform="translate(28 134)">{scene(p)}</g>
+    <g transform="translate(28 150)">{scene(p)}</g>
     {status_pill(p, 75.3, 493, scale=1.35)}
-    <g text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="20" letter-spacing="2" fill="{p['muted']}">
+    <g text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="20" letter-spacing="2" fill="#FFF0D2">
       <text x="240" y="564">WEB · AI · DESIGN</text>
       <text x="240" y="591">AUTOMATION</text>
     </g>

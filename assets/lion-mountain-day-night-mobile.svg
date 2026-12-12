@@ -79,9 +79,9 @@
     </linearGradient>
     <linearGradient id="rainbow"><stop stop-color="#795583"/><stop offset=".43" stop-color="#B780A0"/><stop offset=".74" stop-color="#E8BA72"/><stop offset="1" stop-color="#AF5941"/></linearGradient>
     <path id="fir" d="M-3 0v-16h-23l14-20h-9l14-18h-7L0-79l14 25H7l14 18h-9l14 20H3V0Z"/>
-    <linearGradient id="mountain-sky" x2="0" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#AD8AAE"/><stop offset="1" stop-color="#FFE0B0"/></linearGradient>
-    <linearGradient id="mountain-dusk" x2="0" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#6D4A80"/><stop offset=".65" stop-color="#E48576"/><stop offset="1" stop-color="#FFC38B"/></linearGradient>
-    <linearGradient id="mountain-night" x2="0" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#151C3A"/><stop offset="1" stop-color="#536188"/></linearGradient>
+    <linearGradient id="mountain-sky" x2="0" y2="398" gradientUnits="userSpaceOnUse"><stop stop-color="#AD8AAE"/><stop offset="1" stop-color="#FFE0B0"/></linearGradient>
+    <linearGradient id="mountain-dusk" x2="0" y2="398" gradientUnits="userSpaceOnUse"><stop stop-color="#6D4A80"/><stop offset=".65" stop-color="#E48576"/><stop offset="1" stop-color="#FFC38B"/></linearGradient>
+    <linearGradient id="mountain-night" x2="0" y2="398" gradientUnits="userSpaceOnUse"><stop stop-color="#151C3A"/><stop offset="1" stop-color="#536188"/></linearGradient>
     <linearGradient id="mountain-mist" x2="0" y2="1"><stop stop-color="#FFE0BD" stop-opacity=".5"/><stop offset="1" stop-color="#E0A6B3" stop-opacity="0"/></linearGradient>
     <linearGradient id="mountain-shadow" x2="0" y2="1"><stop stop-color="#252445" stop-opacity=".52"/><stop offset="1" stop-color="#17203D" stop-opacity=".8"/></linearGradient>
     <radialGradient id="sun-halo"><stop stop-color="#FFE0A0" stop-opacity=".58"/><stop offset="1" stop-color="#FFE0A0" stop-opacity="0"/></radialGradient>
@@ -108,14 +108,20 @@
       </g>
     </g>
     <path id="mountain-ridge" d="M0 330L0 330L50 290L110 318L190 240L260 300L330 265L400 325L440 290L480 310V610H0Z" fill="#92738F"/>
-    <path d="M0 350q58-18 125-14c67 4 96 2 144-6 82-12 144-2 211 12V610H0Z" fill="url(#mountain-mist)"/>
-    <path d="M0 390Q120 340 240 395T480 385V610H0Z" fill="#665269"/>
-    <g fill="#665269"><use href="#fir" transform="translate(40 400) scale(0.7)"/><use href="#fir" transform="translate(68 402) scale(0.55)"/><use href="#fir" transform="translate(420 396) scale(0.75)"/><use href="#fir" transform="translate(452 400) scale(0.55)"/></g>
-    <path d="M0 428Q120 395 240 430T480 418V610H0Z" fill="#483D55"/>
-    <g fill="#483D55"><use href="#fir" transform="translate(20 432) scale(1.1)"/><use href="#fir" transform="translate(455 430) scale(1.3)"/></g>
+    <path d="M0 308q58-18 125-14c67 4 96 2 144-6 82-12 144-2 211 12V610H0Z" fill="url(#mountain-mist)"/>
+    <path d="M0 348Q120 298 240 353T480 343V610H0Z" fill="#665269"/>
+    <g fill="#665269"><use href="#fir" transform="translate(40 366) scale(0.7)"/><use href="#fir" transform="translate(68 368) scale(0.55)"/><use href="#fir" transform="translate(420 362) scale(0.75)"/><use href="#fir" transform="translate(452 366) scale(0.55)"/></g>
+    <path d="M0 386Q120 353 240 388T480 376V610H0Z" fill="#483D55"/>
+    <g fill="#483D55"><use href="#fir" transform="translate(20 392) scale(1.1)"/><use href="#fir" transform="translate(455 390) scale(1.3)"/></g>
     <use class="night" href="#mountain-ridge" fill="url(#mountain-shadow)"/>
-    <path d="M0 440h480V610H0Z" fill="#99644D"/>
-    <path d="M0 440h480m-480 17h480m-480 17h480m-374-34v17m192-17v17m-96 17v16" stroke="#563A36" stroke-width="1.5" opacity=".65"/>
+    <path d="M0 398h480V610H0Z" fill="#99644D"/>
+    <path d="M0 398h480m-480 17h480m-480 17h480m-374-34v17m192-17v17m-96 17v16" stroke="#563A36" stroke-width="1.5" opacity=".65"/>
+    <g stroke="#3F2D23" stroke-width="1.5" fill="#8A5B3C">
+      <rect x="-4" y="360" width="8" height="38" rx="2"/><rect x="60" y="360" width="8" height="38" rx="2"/><rect x="124" y="360" width="8" height="38" rx="2"/><rect x="188" y="360" width="8" height="38" rx="2"/><rect x="252" y="360" width="8" height="38" rx="2"/><rect x="316" y="360" width="8" height="38" rx="2"/><rect x="380" y="360" width="8" height="38" rx="2"/><rect x="444" y="360" width="8" height="38" rx="2"/>
+      <rect x="0" y="362" width="480" height="7" rx="3" fill="#B07A4F"/>
+      <rect x="0" y="380" width="480" height="4" rx="2"/>
+    </g>
+    <rect y="398" width="480" height="5" fill="#3D2731" opacity=".28"/>
     <rect width="480" height="274.5" fill="url(#scrim)"/>
     <rect width="480" height="610" fill="url(#dots)"/>
     <rect width="480" height="5" fill="url(#rainbow)"/>
@@ -126,9 +132,12 @@
       <text x="32" y="165"><tspan fill="#674B7A">Big </tspan><tspan fill="#A0442A">ideas.</tspan></text>
     </g>
     <path class="accent-stroke" d="M34 178q100-5 251 0" stroke="url(#rainbow)" stroke-width="4" stroke-linecap="round" stroke-dasharray="55 18 9 18"/>
-    <g transform="translate(28 134)">
+    <g transform="translate(28 150)">
   <g stroke-linecap="round" stroke-linejoin="round">
 
+    <ellipse cx="230" cy="294" rx="172" ry="9" fill="#2B1A24" opacity=".35"/>
+    <ellipse cx="64" cy="261" rx="32" ry="5" fill="#2B1A24" opacity=".3"/>
+    <ellipse class="night" cx="237" cy="190" rx="140" ry="105" fill="url(#sun-halo)"/>
     <g class="plant">
       <path d="M62 229q1-24 0-64m0 49q-8-25-25-34m26 31q6-22 23-32" stroke="#3C6446" stroke-width="3"/>
       <path d="M62 181q-16-8-7-24 14 7 7 24Zm-12 14q-15-1-18-15 14-5 18 15Zm23 0q1-15 17-17 3 15-17 17Zm-13 17q-17 2-24-10 13-8 24 10Zm7 2q7-15 19-11-1 12-19 11Z" fill="#60995C"/>
@@ -241,7 +250,7 @@
         <text class="status status-three" x="31" y="21" opacity="0">100% cat-titude</text>
       </g>
     </g>
-    <g text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="20" letter-spacing="2" fill="#695560">
+    <g text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="20" letter-spacing="2" fill="#FFF0D2">
       <text x="240" y="564">WEB · AI · DESIGN</text>
       <text x="240" y="591">AUTOMATION</text>
     </g>

@@ -116,6 +116,12 @@
     <use class="night" href="#mountain-ridge" fill="url(#mountain-shadow)"/>
     <path d="M0 330h960V380H0Z" fill="#99644D"/>
     <path d="M0 330h960m-960 17h960m-960 17h960m-749-34v17m384-17v17m-192 17v16" stroke="#563A36" stroke-width="1.5" opacity=".65"/>
+    <g stroke="#3F2D23" stroke-width="1.5" fill="#8A5B3C">
+      <rect x="476" y="292" width="8" height="38" rx="2"/><rect x="540" y="292" width="8" height="38" rx="2"/><rect x="604" y="292" width="8" height="38" rx="2"/><rect x="668" y="292" width="8" height="38" rx="2"/><rect x="732" y="292" width="8" height="38" rx="2"/><rect x="796" y="292" width="8" height="38" rx="2"/><rect x="860" y="292" width="8" height="38" rx="2"/><rect x="924" y="292" width="8" height="38" rx="2"/>
+      <rect x="480" y="294" width="480" height="7" rx="3" fill="#B07A4F"/>
+      <rect x="480" y="312" width="480" height="4" rx="2"/>
+    </g>
+    <rect y="330" width="960" height="5" fill="#3D2731" opacity=".28"/>
     <rect width="560" height="380" fill="url(#scrim)"/>
     <rect width="960" height="380" fill="url(#dots)"/>
     <rect width="960" height="5" fill="url(#rainbow)"/>
@@ -140,6 +146,9 @@
     <g transform="translate(520 74)">
   <g stroke-linecap="round" stroke-linejoin="round">
 
+    <ellipse cx="230" cy="294" rx="172" ry="9" fill="#2B1A24" opacity=".35"/>
+    <ellipse cx="64" cy="261" rx="32" ry="5" fill="#2B1A24" opacity=".3"/>
+    <ellipse class="night" cx="237" cy="190" rx="140" ry="105" fill="url(#sun-halo)"/>
     <g class="plant">
       <path d="M62 229q1-24 0-64m0 49q-8-25-25-34m26 31q6-22 23-32" stroke="#3C6446" stroke-width="3"/>
       <path d="M62 181q-16-8-7-24 14 7 7 24Zm-12 14q-15-1-18-15 14-5 18 15Zm23 0q1-15 17-17 3 15-17 17Zm-13 17q-17 2-24-10 13-8 24 10Zm7 2q7-15 19-11-1 12-19 11Z" fill="#60995C"/>
