@@ -385,7 +385,7 @@ def banner(theme, mobile=False):
   <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="23" stroke="{p['border']}" stroke-width="2"/>
 </svg>'''
     suffix = ("-mobile" if mobile else "") + ("-dark" if theme == "dark" else "")
-    write_svg(f"lion-mountain-desk{suffix}.svg", output)
+    write_svg(f"lion-mountain-day-night{suffix}.svg", output)
 
 
 def stack_icon(name):

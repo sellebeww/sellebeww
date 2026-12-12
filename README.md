@@ -1,8 +1,8 @@
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/lion-mountain-desk-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="./assets/lion-mountain-desk-mobile.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/lion-mountain-desk-dark.svg">
-  <img src="./assets/lion-mountain-desk.svg" width="100%" alt="Small paws. Big ideas. A golden lion codes at a desk while listening to Passionfruit by Drake.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/lion-mountain-day-night-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="./assets/lion-mountain-day-night-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/lion-mountain-day-night-dark.svg">
+  <img src="./assets/lion-mountain-day-night.svg" width="100%" alt="Small paws. Big ideas. A golden lion codes at a desk in front of the mountains while listening to Passionfruit by Drake as the sky fades from daylight to starlight.">
 </picture>
 
 <p align="center">
