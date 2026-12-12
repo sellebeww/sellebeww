@@ -7,6 +7,7 @@ desktop, light, and dark modes. Every animation respects reduced motion.
 Keep badge dimensions in sync with README.md when changing them here.
 """
 from pathlib import Path
+import math
 import random
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
@@ -209,6 +210,21 @@ MUSIC_MOTION = """
 """
 
 
+def _sun_rays(n=12, tip=47, ctl=15, swirl=5):
+    """Curvy pointed sun rays: tips joined by inward-bowing quadratic curves."""
+    pts = lambda r, deg: (r * math.cos(math.radians(deg - 90)), r * math.sin(math.radians(deg - 90)))
+    tips = [pts(tip, i * 360 / n) for i in range(n)]
+    d = "M{:.1f} {:.1f}".format(*tips[0])
+    for i in range(n):
+        c = pts(ctl, (i + .5) * 360 / n + swirl)
+        t = tips[(i + 1) % n]
+        d += "Q{:.1f} {:.1f} {:.1f} {:.1f}".format(*c, *t)
+    return d + "Z"
+
+
+SUN_RAYS = _sun_rays()
+
+
 def arc_keyframes(name, peak, rise, sset, t0, t1, fade, steps=16):
     """Move a body along a smooth arc from rise (at t0%) over peak to set (at t1%).
 
@@ -239,7 +255,7 @@ def sky_motion(W, cfg):
     return f"""
     .sun {{ animation: sun-arc 24s linear infinite; }}
     .sun-disc {{ animation: sun-tint 24s linear infinite; }}
-    .sun-rays {{ animation: spin 30s linear infinite; }}
+    .sun-rays {{ animation: spin 40s linear infinite, ray-tint 24s linear infinite; }}
     .moon {{ animation: moon-arc 24s linear infinite; }}
     .dusk {{ opacity: 0; animation: dusk 24s ease-in-out infinite; }}
     .night {{ opacity: 0; animation: night 24s ease-in-out infinite; }}
@@ -252,7 +268,8 @@ def sky_motion(W, cfg):
     .mist {{ animation: mist 14s ease-in-out infinite; }}
     .bulb {{ transform-box: fill-box; transform-origin: center; animation: bulb 2.6s ease-in-out infinite; }}
     .firefly {{ animation: firefly 6s ease-in-out infinite; }}
-{arc_keyframes("sun-arc", cfg["sun"], *cfg["sun_path"], 90, 148, fade=True)}{arc_keyframes("moon-arc", cfg["moon"], *cfg["moon_path"], 50, 92, fade=False)}    @keyframes sun-tint {{ 0% {{ fill: #FFD49A; }} 12%, 32% {{ fill: #FFF2CC; }} 44% {{ fill: #FFAE78; }} 48%, 90% {{ fill: #FF9868; }} 100% {{ fill: #FFD49A; }} }}
+{arc_keyframes("sun-arc", cfg["sun"], *cfg["sun_path"], 90, 148, fade=True)}{arc_keyframes("moon-arc", cfg["moon"], *cfg["moon_path"], 50, 92, fade=False)}    @keyframes sun-tint {{ 0% {{ fill: #FF9F5A; }} 12%, 32% {{ fill: #FFA30F; }} 44% {{ fill: #FF8A3D; }} 48%, 90% {{ fill: #FF7A45; }} 100% {{ fill: #FF9F5A; }} }}
+    @keyframes ray-tint {{ 0% {{ fill: #FFC27A; }} 12%, 32% {{ fill: #FFCB1F; }} 44% {{ fill: #FFB35E; }} 48%, 90% {{ fill: #FFA06A; }} 100% {{ fill: #FFC27A; }} }}
     @keyframes spin {{ to {{ transform: rotate(360deg); }} }}
     @keyframes dusk {{ 0% {{ opacity: .55; }} 10%, 34% {{ opacity: 0; }} 45% {{ opacity: 1; }} 54% {{ opacity: .2; }} 58%, 84% {{ opacity: 0; }} 93% {{ opacity: .75; }} 100% {{ opacity: .55; }} }}
     @keyframes night {{ 0%, 48% {{ opacity: 0; }} 58%, 82% {{ opacity: 1; }} 92%, 100% {{ opacity: 0; }} }}
@@ -373,8 +390,8 @@ def backdrop(p, W, H, cfg):
     <rect class="night" width="{W}" height="{H}" fill="url(#mountain-night)"/>
     <g class="sun">
       <circle cx="{sun[0]}" cy="{sun[1]}" r="70" fill="url(#sun-halo)"/>
-      <g transform="translate({sun[0]} {sun[1]})"><circle class="sun-rays" r="31" stroke="#FFE5AA" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" opacity=".8"/></g>
-      <circle class="sun-disc" cx="{sun[0]}" cy="{sun[1]}" r="21" fill="#FFF2CC"/>
+      <g transform="translate({sun[0]} {sun[1]})"><path class="sun-rays" d="{SUN_RAYS}" fill="#FFCB1F"/></g>
+      <circle class="sun-disc" cx="{sun[0]}" cy="{sun[1]}" r="21" fill="#FFA30F"/>
     </g>
     <g class="night" fill="#FFF2CF">
       {star_field(cfg)}
@@ -453,14 +470,7 @@ def desk(p):
       <path d="M51 234h27m-25 10h22" stroke="#E6966C" stroke-width="3"/>
       <rect x="40" y="219" width="50" height="10" rx="4" fill="#DF8E64" stroke="{OUTLINE}" stroke-width="2"/>
     </g>
-    <path d="M150 272h168q13 0 13 11v1q0 10-13 10H150q-13 0-13-10v-1q0-11 13-11Z" fill="#7D5D99" stroke="{OUTLINE}" stroke-width="2.5"/>
-    <path d="M152 277h164" stroke="#A386BE" stroke-width="2" opacity=".8"/>
     {lion()}
-    <g stroke="{OUTLINE}" stroke-width="2.5">
-      <ellipse cx="205" cy="287" rx="15" ry="7.5" fill="#FFB64E"/>
-      <ellipse cx="262" cy="287" rx="15" ry="7.5" fill="#FFB64E"/>
-      <path d="M201 284v5m8-5v5m49-5v5m8-5v5" stroke="#A5513C" stroke-width="2"/>
-    </g>
     <g class="night"><ellipse cx="205" cy="185" rx="110" ry="80" fill="url(#screen-glow)"/></g>
     <g stroke="{OUTLINE}" stroke-width="2.2">
       <rect x="102" y="273" width="10" height="22" rx="3" fill="#8A5A3B"/>
@@ -623,7 +633,7 @@ def banner(theme, mobile=False):
   <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="23" stroke="{p['border']}" stroke-width="2"/>
 </svg>'''
     suffix = ("-mobile" if mobile else "") + ("-dark" if theme == "dark" else "")
-    write_svg(f"lion-mountain-deck2{suffix}.svg", output)
+    write_svg(f"lion-mountain-deck3{suffix}.svg", output)
 
 
 def stack_icon(name):

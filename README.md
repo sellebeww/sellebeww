@@ -1,8 +1,8 @@
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/lion-mountain-deck2-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="./assets/lion-mountain-deck2-mobile.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/lion-mountain-deck2-dark.svg">
-  <img src="./assets/lion-mountain-deck2.svg" width="100%" alt="Small paws. Big ideas. A golden lion in sunglasses codes on a mountain deck while Passionfruit by Drake plays and the sky turns from daylight to starlight.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/lion-mountain-deck3-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="./assets/lion-mountain-deck3-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/lion-mountain-deck3-dark.svg">
+  <img src="./assets/lion-mountain-deck3.svg" width="100%" alt="Small paws. Big ideas. A golden lion in sunglasses codes on a mountain deck while Passionfruit by Drake plays and the sky turns from daylight to starlight.">
 </picture>
 
 <p align="center">
