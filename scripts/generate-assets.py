@@ -210,7 +210,7 @@ MUSIC_MOTION = """
 """
 
 
-def _sun_rays(n=12, tip=47, ctl=15, swirl=5):
+def _sun_rays(n=12, tip=39, ctl=12, swirl=5):
     """Curvy pointed sun rays: tips joined by inward-bowing quadratic curves."""
     pts = lambda r, deg: (r * math.cos(math.radians(deg - 90)), r * math.sin(math.radians(deg - 90)))
     tips = [pts(tip, i * 360 / n) for i in range(n)]
@@ -268,8 +268,8 @@ def sky_motion(W, cfg):
     .mist {{ animation: mist 14s ease-in-out infinite; }}
     .bulb {{ transform-box: fill-box; transform-origin: center; animation: bulb 2.6s ease-in-out infinite; }}
     .firefly {{ animation: firefly 6s ease-in-out infinite; }}
-{arc_keyframes("sun-arc", cfg["sun"], *cfg["sun_path"], 90, 148, fade=True)}{arc_keyframes("moon-arc", cfg["moon"], *cfg["moon_path"], 50, 92, fade=False)}    @keyframes sun-tint {{ 0% {{ fill: #FF9F5A; }} 12%, 32% {{ fill: #FFA30F; }} 44% {{ fill: #FF8A3D; }} 48%, 90% {{ fill: #FF7A45; }} 100% {{ fill: #FF9F5A; }} }}
-    @keyframes ray-tint {{ 0% {{ fill: #FFC27A; }} 12%, 32% {{ fill: #FFCB1F; }} 44% {{ fill: #FFB35E; }} 48%, 90% {{ fill: #FFA06A; }} 100% {{ fill: #FFC27A; }} }}
+{arc_keyframes("sun-arc", cfg["sun"], *cfg["sun_path"], 90, 148, fade=True)}{arc_keyframes("moon-arc", cfg["moon"], *cfg["moon_path"], 50, 92, fade=False)}    @keyframes sun-tint {{ 0% {{ fill: #FFD49A; }} 12%, 32% {{ fill: #FFF2CC; }} 44% {{ fill: #FFAE78; }} 48%, 90% {{ fill: #FF9868; }} 100% {{ fill: #FFD49A; }} }}
+    @keyframes ray-tint {{ 0% {{ fill: #FFBE7C; }} 12%, 32% {{ fill: #FFDB92; }} 44% {{ fill: #FFA26A; }} 48%, 90% {{ fill: #FF8A5E; }} 100% {{ fill: #FFBE7C; }} }}
     @keyframes spin {{ to {{ transform: rotate(360deg); }} }}
     @keyframes dusk {{ 0% {{ opacity: .55; }} 10%, 34% {{ opacity: 0; }} 45% {{ opacity: 1; }} 54% {{ opacity: .2; }} 58%, 84% {{ opacity: 0; }} 93% {{ opacity: .75; }} 100% {{ opacity: .55; }} }}
     @keyframes night {{ 0%, 48% {{ opacity: 0; }} 58%, 82% {{ opacity: 1; }} 92%, 100% {{ opacity: 0; }} }}
@@ -390,8 +390,8 @@ def backdrop(p, W, H, cfg):
     <rect class="night" width="{W}" height="{H}" fill="url(#mountain-night)"/>
     <g class="sun">
       <circle cx="{sun[0]}" cy="{sun[1]}" r="70" fill="url(#sun-halo)"/>
-      <g transform="translate({sun[0]} {sun[1]})"><path class="sun-rays" d="{SUN_RAYS}" fill="#FFCB1F"/></g>
-      <circle class="sun-disc" cx="{sun[0]}" cy="{sun[1]}" r="21" fill="#FFA30F"/>
+      <g transform="translate({sun[0]} {sun[1]})"><path class="sun-rays" d="{SUN_RAYS}" fill="#FFDB92"/></g>
+      <circle class="sun-disc" cx="{sun[0]}" cy="{sun[1]}" r="17" fill="#FFF2CC"/>
     </g>
     <g class="night" fill="#FFF2CF">
       {star_field(cfg)}
@@ -633,7 +633,7 @@ def banner(theme, mobile=False):
   <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="23" stroke="{p['border']}" stroke-width="2"/>
 </svg>'''
     suffix = ("-mobile" if mobile else "") + ("-dark" if theme == "dark" else "")
-    write_svg(f"lion-mountain-deck3{suffix}.svg", output)
+    write_svg(f"lion-mountain-deck4{suffix}.svg", output)
 
 
 def stack_icon(name):
