@@ -154,14 +154,6 @@ def lion():
           <ellipse cx="282" cy="170" rx="8" ry="5" fill="#EF7E83"/>
           <path d="M214 176h.1m6 4h.1m39-4h.1m-6 4h.1" stroke="#B67C55" stroke-width="2.5"/>
           <path d="m192 179-23-4m23 11-23 3m113-10 24-4m-24 11 24 3" stroke="{OUTLINE}" stroke-width="2"/>
-          <g class="headphones">
-            <path d="M176 112C174 52 300 52 298 112" stroke="{OUTLINE}" stroke-width="9"/>
-            <path d="M176 112C174 52 300 52 298 112" stroke="#5A4870" stroke-width="5"/>
-            <path d="M196 74q41-22 82 0" stroke="#8E78A8" stroke-width="1.6" opacity=".8"/>
-            <rect x="171" y="99" width="21" height="31" rx="9" fill="#5A4870" stroke="{OUTLINE}" stroke-width="3"/>
-            <rect x="283" y="99" width="21" height="31" rx="9" fill="#5A4870" stroke="{OUTLINE}" stroke-width="3"/>
-            <path d="M177 106v17m120-17v17" stroke="#F8AF80" stroke-width="3"/>
-          </g>
           <g class="shades">
             <path d="M176 127h12m104 0h13m-73 8q8-5 16 0" stroke="{OUTLINE}" stroke-width="5"/>
             <path d="M187 128h45l-4 24a10 10 0 0 1-10 8h-18a10 10 0 0 1-10-8Zm61 0h45l-4 24a10 10 0 0 1-10 8h-18a10 10 0 0 1-10-8Z" fill="url(#lens)" stroke="{OUTLINE}" stroke-width="4"/>
@@ -562,7 +554,7 @@ def banner(theme, mobile=False):
     cfg = MOBILE_SKY if mobile else DESKTOP_SKY
     G = cfg["ground"]
     output = svg_open(width, height, "Small paws. Big ideas.",
-                      "A golden lion in headphones codes on a mountain deck while Passionfruit by Drake plays and the sky turns from daylight to starlight.")
+                      "A golden lion in sunglasses codes on a mountain deck while Passionfruit by Drake plays and the sky turns from daylight to starlight.")
     output += motion_style(CHARACTER_MOTION + SCENE_MOTION + sky_motion(width, cfg) + MUSIC_MOTION)
     output += f'''
   <defs>
@@ -631,7 +623,7 @@ def banner(theme, mobile=False):
   <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="23" stroke="{p['border']}" stroke-width="2"/>
 </svg>'''
     suffix = ("-mobile" if mobile else "") + ("-dark" if theme == "dark" else "")
-    write_svg(f"lion-mountain-deck{suffix}.svg", output)
+    write_svg(f"lion-mountain-deck2{suffix}.svg", output)
 
 
 def stack_icon(name):
