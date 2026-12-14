@@ -6,6 +6,7 @@ Commit README.md and the generated assets together. Four banners cover mobile,
 desktop, light, and dark modes. Every animation respects reduced motion.
 Keep badge dimensions in sync with README.md when changing them here.
 """
+from base64 import b64encode
 from pathlib import Path
 import math
 import random
@@ -506,16 +507,15 @@ def scene(p):
 
 
 def music_card(x, y):
-    """Now playing: a passionfruit cut in half stands in for the album art."""
+    """Embed the portrait so it loads when GitHub renders the banner as an image."""
     font = "system-ui, -apple-system, 'Segoe UI', sans-serif"
+    portrait = b64encode((ASSETS / "drake-scorpion.jpg").read_bytes()).decode("ascii")
     return f'''
     <g transform="translate({x} {y})" stroke-linecap="round">
       <rect x="1" y="4" width="140" height="46" rx="12" fill="#1C1424" opacity=".28"/>
       <rect width="140" height="46" rx="12" fill="#30253D" stroke="#DDC1F4" stroke-opacity=".38" stroke-width="1.2"/>
-      <rect x="7" y="7" width="32" height="32" rx="8" fill="url(#album)"/>
-      <circle cx="23" cy="23" r="10" fill="#6B3A72" stroke="{OUTLINE}" stroke-width="1.2"/>
-      <circle cx="23" cy="23" r="7" fill="#FFCF6E"/>
-      <g fill="{OUTLINE}"><circle cx="20" cy="21" r="1"/><circle cx="25.5" cy="20" r="1"/><circle cx="23" cy="25.5" r="1"/><circle cx="19.5" cy="26" r=".9"/><circle cx="27" cy="25" r=".9"/></g>
+      <image x="7" y="7" width="32" height="32" clip-path="url(#album-art)"
+        href="data:image/jpeg;base64,{portrait}"/>
       <text x="47" y="19" fill="#FFF0D0" font-family="{font}" font-size="10" font-weight="700">Passionfruit</text>
       <text x="47" y="31" fill="#E5C9DA" font-family="{font}" font-size="9">Drake</text>
       <g transform="translate(119 16)" fill="#FFD19E">
@@ -585,7 +585,7 @@ def banner(theme, mobile=False):
     <linearGradient id="shoot-tail"><stop stop-color="#FFF8E6"/><stop offset="1" stop-color="#FFF8E6" stop-opacity="0"/></linearGradient>
     <radialGradient id="screen-glow"><stop stop-color="#8BFFE0" stop-opacity=".34"/><stop offset="1" stop-color="#8BFFE0" stop-opacity="0"/></radialGradient>
     <linearGradient id="lid" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4D8276"/><stop offset="1" stop-color="#2D5049"/></linearGradient>
-    <linearGradient id="album" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EC8D7A"/><stop offset="1" stop-color="#7E4B9C"/></linearGradient>
+    <clipPath id="album-art"><rect x="7" y="7" width="32" height="32" rx="8"/></clipPath>
     <g id="cloud"><rect x="-44" y="-12" width="88" height="24" rx="12"/><circle cx="-14" cy="-12" r="16"/><circle cx="12" cy="-18" r="21"/><circle cx="32" cy="-6" r="12"/></g>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r=".8" fill="{p['grid']}" opacity=".45"/></pattern>
     <clipPath id="card"><rect width="{width}" height="{height}" rx="24"/></clipPath>
